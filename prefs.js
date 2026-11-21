@@ -346,6 +346,10 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
             switchRow(s, 'clipboard-images', 'Keep copied images',
                 'Saved as files in ~/.local/share/fusion-desk/clipboard-images; choose one to paste it again, or its link button to copy the file path'),
             switchRow(s, 'clipboard-persist', 'Remember after restart', 'Stored unencrypted in ~/.cache/fusion-desk'),
+            switchRow(s, 'clipboard-skip-secrets', 'Skip tokens and keys',
+                'Never record text that looks like an access token, API key or private key'),
+            switchRow(s, 'clipboard-clear-on-lock', 'Clear when the screen locks',
+                'Forget the history, its saved file and saved images on every lock'),
         ]));
         page.add(group('Other extensions', [
             switchRow(s, 'avoid-duplicates', 'Hide widgets other extensions already show',

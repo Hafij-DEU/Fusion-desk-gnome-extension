@@ -237,6 +237,8 @@
     <key name="clipboard-auto-paste" type="b"><default>true</default><summary>Paste the chosen entry (text or image) straight into the focused window by sending Ctrl+V through a virtual keyboard</summary></key>
     <key name="clipboard-images" type="b"><default>true</default><summary>Keep copied images in the history (saved as files in ~/.local/share/fusion-desk/clipboard-images, readable only by you)</summary></key>
     <key name="clipboard-persist" type="b"><default>true</default><summary>Save history to disk (~/.cache/fusion-desk/clipboard.json, readable only by you)</summary></key>
+    <key name="clipboard-skip-secrets" type="b"><default>true</default><summary>Never record text that looks like an access token, API key or private key (GitHub, GitLab, OpenAI, AWS, Google, Slack, JWT, Bearer, PEM)</summary></key>
+    <key name="clipboard-clear-on-lock" type="b"><default>false</default><summary>Clear the clipboard history, its saved file and saved images when the screen locks</summary></key>
 
     <!-- Clock -->
     <key name="clock-custom" type="b"><default>true</default><summary>Use a custom clock format</summary></key>
