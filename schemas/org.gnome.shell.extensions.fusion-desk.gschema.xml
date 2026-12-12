@@ -94,6 +94,7 @@
       <choices><choice value="CALM"/><choice value="COLOURFUL"/></choices>
       <default>'CALM'</default><summary>Lumina Glass look: calm indigo glass or colourful (a faint tint and one accent hue)</summary>
     </key>
+    <key name="glass-frosted-pills" type="b"><default>true</default><summary>Lumina Blush: frosted taskbar pills (off = the plain pills)</summary></key>
     <key name="glass-lumina-colours" type="s">
       <choices><choice value="AURORA"/><choice value="SUNSET"/><choice value="OCEAN"/><choice value="CANDY"/><choice value="FOREST"/><choice value="BLUSH"/><choice value="ACCENT"/><choice value="CUSTOM"/></choices>
       <default>'AURORA'</default><summary>Lumina Colourful colour set (ACCENT = the system accent colour, CUSTOM = glass-lumina-colour)</summary>
