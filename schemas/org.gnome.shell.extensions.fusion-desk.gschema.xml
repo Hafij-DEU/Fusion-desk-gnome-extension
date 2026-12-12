@@ -95,7 +95,7 @@
       <default>'CALM'</default><summary>Lumina Glass look: calm indigo glass or colourful (a faint tint and one accent hue)</summary>
     </key>
     <key name="glass-lumina-colours" type="s">
-      <choices><choice value="AURORA"/><choice value="SUNSET"/><choice value="OCEAN"/><choice value="CANDY"/><choice value="FOREST"/><choice value="ACCENT"/><choice value="CUSTOM"/></choices>
+      <choices><choice value="AURORA"/><choice value="SUNSET"/><choice value="OCEAN"/><choice value="CANDY"/><choice value="FOREST"/><choice value="BLUSH"/><choice value="ACCENT"/><choice value="CUSTOM"/></choices>
       <default>'AURORA'</default><summary>Lumina Colourful colour set (ACCENT = the system accent colour, CUSTOM = glass-lumina-colour)</summary>
     </key>
     <key name="glass-lumina-colour" type="s"><default>'#8b5cf6'</default><summary>Lumina Colourful custom colour (#rrggbb)</summary></key>
