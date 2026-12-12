@@ -1132,3 +1132,59 @@
     padding: 8px 18px;
     font-size: 14px;
 }
+
+/* ==== Lumina Blush controls (lib/panelLayout.js adds the class) ============
+   Like the frosted card: a thin white veil, a bright top rim, a soft drop,
+   on-state in an accent gradient with a light sheen. */
+.fusion-blush .quick-toggle,
+.fusion-blush .quick-settings .icon-button,
+.fusion-blush .quick-settings .button {
+  background-color: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 1px 3px 0 rgba(60, 30, 50, 0.08);
+  color: #2a1f28;
+}
+.fusion-blush .quick-toggle:hover,
+.fusion-blush .quick-settings .icon-button:hover,
+.fusion-blush .quick-settings .button:hover { background-color: rgba(255, 255, 255, 0.62); }
+.fusion-blush .quick-toggle:checked {
+  background-gradient-direction: vertical;
+  background-gradient-start: st-lighten(-st-accent-color, 10%);
+  background-gradient-end: -st-accent-color;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.40), 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+.fusion-blush .quick-menu-toggle .quick-toggle-arrow { background-color: rgba(255, 255, 255, 0.22); border-left: 1px solid rgba(255, 255, 255, 0.55); }
+.fusion-blush .quick-menu-toggle .quick-toggle-arrow:checked { background-color: rgba(255, 255, 255, 0.14); border-left: 1px solid rgba(255, 255, 255, 0.30); }
+.fusion-blush .quick-settings .slider,
+.fusion-blush-dark .quick-settings .slider {
+  -barlevel-active-background-color: -st-accent-color;
+  -slider-handle-border-width: 2px;
+  -slider-handle-border-color: #ffffff;
+  color: -st-accent-color;
+}
+.fusion-blush .quick-settings .slider { -barlevel-background-color: rgba(60, 30, 50, 0.12); }
+
+.fusion-blush-dark .quick-toggle,
+.fusion-blush-dark .quick-settings .icon-button,
+.fusion-blush-dark .quick-settings .button {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+  color: #f4ecf1;
+}
+.fusion-blush-dark .quick-toggle:hover,
+.fusion-blush-dark .quick-settings .icon-button:hover,
+.fusion-blush-dark .quick-settings .button:hover { background-color: rgba(255, 255, 255, 0.14); }
+.fusion-blush-dark .quick-toggle:checked {
+  background-gradient-direction: vertical;
+  background-gradient-start: st-lighten(-st-accent-color, 6%);
+  background-gradient-end: st-darken(-st-accent-color, 6%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 2px 6px 0 rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+}
+.fusion-blush-dark .quick-menu-toggle .quick-toggle-arrow { background-color: rgba(255, 255, 255, 0.05); border-left: 1px solid rgba(255, 255, 255, 0.12); }
+.fusion-blush-dark .quick-menu-toggle .quick-toggle-arrow:checked { background-color: rgba(0, 0, 0, 0.10); border-left: 1px solid rgba(255, 255, 255, 0.20); }
+.fusion-blush-dark .quick-settings .slider { -barlevel-background-color: rgba(255, 255, 255, 0.14); }
