@@ -1241,9 +1241,7 @@
 .fusion-blush-dark .quick-toggle-has-menu .quick-toggle-separator { background-color: rgba(255, 255, 255, 0.12); }
 .fusion-blush-dark .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: st-transparentize(-st-accent-color, 0.55); }
 
-/* Lumina Blush: panel menus (quick settings, calendar, tray menus) float
-   free of the taskbar like cards, 10 px away. */
-.fusion-blush .popup-menu-boxpointer,
-.fusion-blush-dark .popup-menu-boxpointer,
-.fusion-blush .candidate-popup-boxpointer,
-.fusion-blush-dark .candidate-popup-boxpointer { -boxpointer-gap: 10px; -arrow-rise: 10px; }
+/* Panel menus (quick settings, calendar, tray menus) float free of the
+   taskbar like cards, while menu-gap is above 0 (lib/panelLayout.js). */
+.fusion-float-menus .popup-menu-boxpointer,
+.fusion-float-menus .candidate-popup-boxpointer { -boxpointer-gap: 10px; -arrow-rise: 10px; }

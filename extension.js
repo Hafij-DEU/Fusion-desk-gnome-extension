@@ -126,7 +126,7 @@ const CONFLICTS = {
     'dash-to-panel@jderose9.github.com': 'Dash to Panel',
 };
 
-const LAYOUT_KEYS = ['layout', 'activities-visible', 'panel-', 'pill-', 'hide-overview-dash', 'deepin-floating-taskbar', 'accent-gradient', 'accent-gradient-', 'icons-follow-accent', 'windows-extras-in-fusion', 'glass-'];
+const LAYOUT_KEYS = ['layout', 'activities-visible', 'panel-', 'pill-', 'hide-overview-dash', 'deepin-floating-taskbar', 'accent-gradient', 'accent-gradient-', 'icons-follow-accent', 'windows-extras-in-fusion', 'glass-', 'menu-gap'];
 
 export default class FusionDeskExtension extends Extension {
     enable() {
