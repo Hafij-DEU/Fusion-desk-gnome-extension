@@ -1147,16 +1147,6 @@
 .fusion-blush .quick-toggle:hover,
 .fusion-blush .quick-settings .icon-button:hover,
 .fusion-blush .quick-settings .button:hover { background-color: rgba(255, 255, 255, 0.62); }
-.fusion-blush .quick-toggle:checked {
-  background-gradient-direction: vertical;
-  background-gradient-start: st-lighten(-st-accent-color, 10%);
-  background-gradient-end: -st-accent-color;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.40), 0 2px 6px 0 rgba(0, 0, 0, 0.12);
-  color: #ffffff;
-}
-.fusion-blush .quick-menu-toggle .quick-toggle-arrow { background-color: rgba(255, 255, 255, 0.22); border-left: 1px solid rgba(255, 255, 255, 0.55); }
-.fusion-blush .quick-menu-toggle .quick-toggle-arrow:checked { background-color: rgba(255, 255, 255, 0.14); border-left: 1px solid rgba(255, 255, 255, 0.30); }
 .fusion-blush .quick-settings .slider,
 .fusion-blush-dark .quick-settings .slider {
   -barlevel-active-background-color: -st-accent-color;
@@ -1177,16 +1167,6 @@
 .fusion-blush-dark .quick-toggle:hover,
 .fusion-blush-dark .quick-settings .icon-button:hover,
 .fusion-blush-dark .quick-settings .button:hover { background-color: rgba(255, 255, 255, 0.14); }
-.fusion-blush-dark .quick-toggle:checked {
-  background-gradient-direction: vertical;
-  background-gradient-start: st-lighten(-st-accent-color, 6%);
-  background-gradient-end: st-darken(-st-accent-color, 6%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 2px 6px 0 rgba(0, 0, 0, 0.35);
-  color: #ffffff;
-}
-.fusion-blush-dark .quick-menu-toggle .quick-toggle-arrow { background-color: rgba(255, 255, 255, 0.05); border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.fusion-blush-dark .quick-menu-toggle .quick-toggle-arrow:checked { background-color: rgba(0, 0, 0, 0.10); border-left: 1px solid rgba(255, 255, 255, 0.20); }
 .fusion-blush-dark .quick-settings .slider { -barlevel-background-color: rgba(255, 255, 255, 0.14); }
 
 /* Lumina Blush taskbar pills: the same frosted veil and bright rim as the card. */
@@ -1217,8 +1197,8 @@
 .fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.clock-display:checked,
 .fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon:checked {
     background-gradient-direction: vertical;
-    background-gradient-start: st-transparentize(st-lighten(-st-accent-color, 10%), 0.25);
-    background-gradient-end: st-transparentize(-st-accent-color, 0.25);
+    background-gradient-start: st-transparentize(-st-accent-color, 0.78);
+    background-gradient-end: st-transparentize(-st-accent-color, 0.84);
     border-color: rgba(255, 255, 255, 0.40);
 }
 
@@ -1228,7 +1208,35 @@
 .fusion-blush-dark .fusion-sm-pin { color: rgba(255, 255, 255, 0.45); }
 .fusion-blush .fusion-search:focus,
 .fusion-blush-dark .fusion-search:focus { box-shadow: inset 0 0 0 1px st-transparentize(-st-accent-color, 0.6); }
-.fusion-blush .quick-toggle:checked {
-  background-gradient-start: st-transparentize(st-lighten(-st-accent-color, 12%), 0.18);
-  background-gradient-end: st-transparentize(-st-accent-color, 0.18);
+
+/* Lumina Blush "on" toggles: glass with only a faint accent tint, accent
+   icon and edge. The menu arrow and separator follow the whole toggle
+   (GNOME 50 sets :checked on .quick-toggle-has-menu). */
+.fusion-blush .quick-toggle:checked,
+.fusion-blush .quick-toggle-has-menu:checked .quick-toggle {
+  background-gradient-direction: vertical;
+  background-gradient-start: st-transparentize(st-mix(-st-accent-color, #ffffff, 0.16), 0.20);
+  background-gradient-end: st-transparentize(st-mix(-st-accent-color, #ffffff, 0.24), 0.20);
+  border: 1px solid st-transparentize(-st-accent-color, 0.55);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  color: #2a1f28;
 }
+.fusion-blush-dark .quick-toggle:checked,
+.fusion-blush-dark .quick-toggle-has-menu:checked .quick-toggle {
+  background-gradient-direction: vertical;
+  background-gradient-start: st-transparentize(st-mix(-st-accent-color, #1c1c20, 0.30), 0.25);
+  background-gradient-end: st-transparentize(st-mix(-st-accent-color, #1c1c20, 0.22), 0.25);
+  border: 1px solid st-transparentize(-st-accent-color, 0.50);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+  color: #f4ecf1;
+}
+.fusion-blush .quick-toggle:checked .quick-toggle-icon,
+.fusion-blush .quick-toggle-has-menu:checked .quick-toggle-icon,
+.fusion-blush-dark .quick-toggle:checked .quick-toggle-icon,
+.fusion-blush-dark .quick-toggle-has-menu:checked .quick-toggle-icon { color: -st-accent-color; }
+.fusion-blush .quick-toggle:checked .quick-toggle-subtitle,
+.fusion-blush .quick-toggle-has-menu:checked .quick-toggle-subtitle { color: rgba(42, 31, 40, 0.65); }
+.fusion-blush .quick-toggle-has-menu .quick-toggle-separator { background-color: rgba(60, 30, 50, 0.12); }
+.fusion-blush .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: st-transparentize(-st-accent-color, 0.65); }
+.fusion-blush-dark .quick-toggle-has-menu .quick-toggle-separator { background-color: rgba(255, 255, 255, 0.12); }
+.fusion-blush-dark .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: st-transparentize(-st-accent-color, 0.55); }
