@@ -1188,3 +1188,36 @@
 .fusion-blush-dark .quick-menu-toggle .quick-toggle-arrow { background-color: rgba(255, 255, 255, 0.05); border-left: 1px solid rgba(255, 255, 255, 0.12); }
 .fusion-blush-dark .quick-menu-toggle .quick-toggle-arrow:checked { background-color: rgba(0, 0, 0, 0.10); border-left: 1px solid rgba(255, 255, 255, 0.20); }
 .fusion-blush-dark .quick-settings .slider { -barlevel-background-color: rgba(255, 255, 255, 0.14); }
+
+/* Lumina Blush taskbar pills: the same frosted veil and bright rim as the card. */
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.fusion-tray,
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.clock-display,
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon {
+    background-color: rgba(255, 255, 255, 0.40);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 1px 3px 0 rgba(60, 30, 50, 0.08);
+}
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.fusion-tray:hover,
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.clock-display:hover,
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon:hover { background-color: rgba(255, 255, 255, 0.60); border-color: rgba(255, 255, 255, 0.90); }
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-tray,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.clock-display,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+}
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-tray:hover,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.clock-display:hover,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon:hover { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.22); }
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.fusion-tray:checked,
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.clock-display:checked,
+.fusion-blush #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon:checked,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-tray:checked,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.clock-display:checked,
+.fusion-blush-dark #panel.fusion-panel.fusion-pills .panel-button.fusion-sysmon:checked {
+    background-gradient-direction: vertical;
+    background-gradient-start: st-transparentize(st-lighten(-st-accent-color, 10%), 0.25);
+    background-gradient-end: st-transparentize(-st-accent-color, 0.25);
+    border-color: rgba(255, 255, 255, 0.40);
+}
