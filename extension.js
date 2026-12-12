@@ -27,6 +27,7 @@ import {Indicators} from './lib/indicators.js';
 import {Battery} from './lib/battery.js';
 import {TrayTint} from './lib/trayTint.js';
 import {WallpaperBlur} from './lib/wallpaperBlur.js';
+import {DesktopLabels} from './lib/desktopLabels.js';
 import {OverviewBlur} from './lib/overviewBlur.js';
 import {AddToDesktopMenus} from './lib/addToDesktop.js';
 import {Tweaks} from './lib/tweaks.js';
@@ -76,6 +77,8 @@ const MODULES = {
     // Other apps' tray icons in the status-icon colour.
     traytint: {cls: TrayTint, visible: null, keys: ['tray-app-icons']},
     // Wallpaper blurs while windows are open on its monitor.
+    // Desktop icon label colour that fits the Lumina Blush wallpaper.
+    desklabels: {cls: DesktopLabels, visible: null, keys: []},
     wallblur: {cls: WallpaperBlur, visible: 'wallpaper-blur', keys: ['wallpaper-blur-strength']},
     // Blurred wallpaper behind the overview and app grid, frosted app folders.
     overviewblur: {cls: OverviewBlur, visible: 'overview-blur', keys: ['overview-blur-strength']},
