@@ -1221,3 +1221,14 @@
     background-gradient-end: st-transparentize(-st-accent-color, 0.25);
     border-color: rgba(255, 255, 255, 0.40);
 }
+
+/* Lumina Blush keeps the accent for small marks only: quiet pins, a soft
+   search ring, a calmer "on" toggle. */
+.fusion-blush .fusion-sm-pin { color: rgba(40, 30, 40, 0.45); }
+.fusion-blush-dark .fusion-sm-pin { color: rgba(255, 255, 255, 0.45); }
+.fusion-blush .fusion-search:focus,
+.fusion-blush-dark .fusion-search:focus { box-shadow: inset 0 0 0 1px st-transparentize(-st-accent-color, 0.6); }
+.fusion-blush .quick-toggle:checked {
+  background-gradient-start: st-transparentize(st-lighten(-st-accent-color, 12%), 0.18);
+  background-gradient-end: st-transparentize(-st-accent-color, 0.18);
+}
