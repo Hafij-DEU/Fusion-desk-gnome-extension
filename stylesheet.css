@@ -439,25 +439,83 @@
 .fusion-sysmon-light .fusion-sysmon-tile.teal .fusion-sysmon-tile-icon { color: #0e8a94; }
 .fusion-sysmon-light .fusion-sysmon-tile.grey .fusion-sysmon-tile-icon { color: #5e5c64; }
 
-.fusion-clip-menu .popup-menu-content { width: 380px; }
-.fusion-clip-search { border-radius: 99px; padding: 6px 12px; }
-.fusion-clip-scroll { max-height: 380px; }
-.fusion-clip-list { spacing: 1px; padding: 0 8px; }
-.fusion-clip-row { spacing: 2px; }
+/* ---- Clipboard panel (Super+V), laid out like the Win+V panel ---------- */
+.fusion-clip-menu .popup-menu-content { width: 360px; padding: 6px 0; }
+.fusion-clip-panel { spacing: 8px; padding: 2px 10px 4px; }
+.fusion-clip-tabs { spacing: 4px; }
+.fusion-clip-tab {
+    min-width: 40px;
+    min-height: 32px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+.fusion-clip-tab:hover { background-color: rgba(127, 127, 127, 0.16); }
+.fusion-clip-tab:checked {
+    background-color: rgba(127, 127, 127, 0.22);
+    box-shadow: inset 0 -2px 0 -st-accent-color;
+}
+.fusion-clip-search { border-radius: 6px; padding: 6px 10px; }
+.fusion-clip-search-icon { icon-size: 14px; padding-right: 4px; }
+.fusion-clip-header { spacing: 8px; padding: 0 2px; }
+.fusion-clip-title { font-weight: bold; }
+.fusion-clip-clear {
+    padding: 3px 12px;
+    border-radius: 6px;
+    background-color: rgba(127, 127, 127, 0.16);
+}
+.fusion-clip-clear:hover { background-color: rgba(127, 127, 127, 0.28); }
+.fusion-clip-clear:insensitive { opacity: 0.45; }
+.fusion-clip-scroll { max-height: 340px; }
+.fusion-clip-list { spacing: 6px; padding-bottom: 2px; }
+.fusion-clip-card {
+    border-radius: 8px;
+    background-color: rgba(127, 127, 127, 0.12);
+    border: 1px solid rgba(127, 127, 127, 0.14);
+}
+.fusion-clip-card:hover { background-color: rgba(127, 127, 127, 0.2); }
+.fusion-clip-card.pinned { border-color: rgba(127, 127, 127, 0.32); }
 .fusion-clip-item {
-    padding: 7px 10px;
+    padding: 10px 12px;
     border-radius: 8px;
     text-align: left;
 }
-.fusion-clip-item:hover,
-.fusion-clip-item:focus { background-color: #8e8e96; }
-.fusion-clip-delete { padding: 6px; border-radius: 99px; }
+.fusion-clip-item:focus { box-shadow: inset 0 0 0 2px -st-accent-color; }
+.fusion-clip-text { font-size: 0.95em; }
+.fusion-clip-actions { spacing: 0; padding: 4px 4px 4px 0; }
+.fusion-clip-action { padding: 5px; border-radius: 6px; }
+.fusion-clip-action:hover { background-color: rgba(127, 127, 127, 0.22); }
+.fusion-clip-action StIcon { opacity: 0.7; }
+.fusion-clip-action:hover StIcon,
+.fusion-clip-pin.checked StIcon { opacity: 1; }
+.fusion-clip-pin.checked StIcon { color: -st-accent-color; }
 .fusion-clip-delete:hover { background-color: rgba(217, 54, 74, 0.8); }
-.fusion-clip-image { spacing: 10px; }
-.fusion-clip-thumb { border-radius: 6px; }
-.fusion-clip-link { padding: 6px; border-radius: 99px; }
-.fusion-clip-link:hover { background-color: rgba(142, 142, 150, 0.45); }
-.fusion-clip-empty { padding: 12px; color: #8e8e96; }
+.fusion-clip-image { spacing: 6px; }
+.fusion-clip-thumb { border-radius: 4px; }
+.fusion-clip-meta { font-size: 0.85em; opacity: 0.7; }
+.fusion-clip-empty-box { spacing: 8px; padding: 28px 16px; }
+.fusion-clip-empty-icon { opacity: 0.5; }
+.fusion-clip-empty { padding: 4px 12px; text-align: center; opacity: 0.7; }
+.fusion-clip-footer { spacing: 8px; padding: 2px 2px 0; font-size: 0.9em; }
+.fusion-clip-switch { border-radius: 99px; }
+.fusion-clip-group { font-size: 0.85em; font-weight: bold; opacity: 0.7; padding: 6px 2px 2px; }
+.fusion-clip-grid { spacing: 2px; }
+.fusion-clip-grid-row { spacing: 2px; }
+.fusion-clip-emoji, .fusion-clip-symbol {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    font-size: 20px;
+}
+.fusion-clip-symbol { font-size: 17px; }
+.fusion-clip-kaomoji {
+    width: 108px;
+    height: 36px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    background-color: rgba(127, 127, 127, 0.1);
+}
+.fusion-clip-emoji:hover, .fusion-clip-symbol:hover, .fusion-clip-kaomoji:hover,
+.fusion-clip-emoji:focus, .fusion-clip-symbol:focus, .fusion-clip-kaomoji:focus { background-color: rgba(127, 127, 127, 0.24); }
 
 .fusion-clock { text-align: center; font-feature-settings: "tnum"; font-size: 0.95em; }
 /* The theme pads .clock by 11px a side; the panel button already has padding. */
@@ -973,19 +1031,35 @@
 .fusion-dark .fusion-cc-meter-head { color: #ffffff; }
 
 /* ---- Hidden icons arrow ------------------------------------------------- */
-.fusion-overflow-grid { spacing: 4px; padding: 4px 8px; }
-.fusion-overflow-row { spacing: 4px; }
+.fusion-overflow-menu .popup-menu-content { padding: 6px 0 4px; }
+.fusion-overflow-view { spacing: 2px; padding: 0 6px; }
+.fusion-overflow-grid { spacing: 2px; }
+.fusion-overflow-row { spacing: 2px; }
 .fusion-overflow-cell {
-    min-width: 36px;
-    min-height: 36px;
-    border-radius: 8px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 6px;
 }
 .fusion-overflow-cell:hover { background-color: rgba(127, 127, 127, 0.18); }
+.fusion-overflow-cell:active { background-color: rgba(127, 127, 127, 0.26); }
 .fusion-overflow-cell > .panel-button {
     margin: 0;
-    padding: 6px;
-    border-radius: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    background-color: transparent;
+    box-shadow: none;
 }
+.fusion-overflow-empty { padding: 8px 10px; font-size: 0.9em; opacity: 0.7; }
+.fusion-overflow-footer { padding-top: 2px; }
+.fusion-overflow-small { padding: 4px; border-radius: 6px; }
+.fusion-overflow-small StIcon { opacity: 0.6; }
+.fusion-overflow-small:hover { background-color: rgba(127, 127, 127, 0.2); }
+.fusion-overflow-small:hover StIcon { opacity: 1; }
+.fusion-overflow-list-head { spacing: 6px; padding-bottom: 4px; }
+.fusion-overflow-list-title { font-weight: bold; }
+.fusion-overflow-list { spacing: 2px; min-width: 220px; }
+.fusion-overflow-list-row { spacing: 12px; padding: 3px 4px; }
+.fusion-overflow-hint { font-size: 0.8em; opacity: 0.65; padding: 6px 4px 2px; max-width: 220px; }
 
 /* ---- Start menu: Recommended (Modern layout) ----------------------------- */
 .fusion-sm-rec-heading { spacing: 6px; }
