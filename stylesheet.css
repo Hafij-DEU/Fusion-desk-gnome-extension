@@ -1252,3 +1252,52 @@
    taskbar like cards, while menu-gap is above 0 (lib/panelLayout.js). */
 .fusion-float-menus .popup-menu-boxpointer,
 .fusion-float-menus .candidate-popup-boxpointer { -boxpointer-gap: 10px; -arrow-rise: 10px; }
+
+/* Light glass menus: GNOME's calendar and notifications use the Control
+   Center's card shading (soft translucent white, no white day circles)
+   instead of solid white boxes. */
+.fusion-menu-light .message,
+.fusion-menu-light .events-button,
+.fusion-menu-light .world-clocks-button,
+.fusion-menu-light .weather-button,
+.fusion-menu-light .calendar {
+    background-color: rgba(255, 255, 255, 0.55);
+    border-color: rgba(127, 127, 127, 0.12);
+    box-shadow: none;
+}
+.fusion-menu-light .message:hover,
+.fusion-menu-light .events-button:hover,
+.fusion-menu-light .world-clocks-button:hover,
+.fusion-menu-light .weather-button:hover { background-color: rgba(255, 255, 255, 0.75); }
+.fusion-menu-light .message:second-in-stack { background-color: rgba(255, 255, 255, 0.45); box-shadow: none; }
+.fusion-menu-light .message:lower-in-stack { background-color: rgba(255, 255, 255, 0.35); border-color: rgba(127, 127, 127, 0.10); }
+.fusion-menu-light .calendar .calendar-day,
+.fusion-menu-light .calendar .calendar-day-heading,
+.fusion-menu-light .calendar .calendar-month-header .calendar-month-label,
+.fusion-menu-light .calendar .calendar-month-header .pager-button,
+.fusion-menu-light .datemenu-today-button { background-color: transparent; }
+.fusion-menu-light .calendar .calendar-day:hover,
+.fusion-menu-light .calendar .calendar-month-header .calendar-month-label:hover,
+.fusion-menu-light .calendar .calendar-month-header .pager-button:hover,
+.fusion-menu-light .datemenu-today-button:hover { background-color: rgba(127, 127, 127, 0.18); }
+.fusion-menu-light .calendar .calendar-day.calendar-today { background-color: -st-accent-color; }
+/* Cards stacked behind the top one only peek out at the bottom: hide their
+   content so it does not show through the see-through top card. */
+.fusion-menu-light .message:second-in-stack,
+.fusion-menu-light .message:lower-in-stack,
+.fusion-menu-light .message:second-in-stack .message-header,
+.fusion-menu-light .message:lower-in-stack .message-header,
+.fusion-menu-light .message:second-in-stack .message-source-title,
+.fusion-menu-light .message:lower-in-stack .message-source-title,
+.fusion-menu-light .message:second-in-stack .message-header-content,
+.fusion-menu-light .message:lower-in-stack .message-header-content,
+.fusion-menu-light .message:second-in-stack .message-header-content .event-time,
+.fusion-menu-light .message:lower-in-stack .message-header-content .event-time { color: transparent; }
+.fusion-menu-light .message:second-in-stack .message-header .message-close-button,
+.fusion-menu-light .message:lower-in-stack .message-header .message-close-button,
+.fusion-menu-light .message:second-in-stack .message-header .message-expand-button,
+.fusion-menu-light .message:lower-in-stack .message-header .message-expand-button { background-color: transparent; color: transparent; }
+.fusion-menu-light .message:second-in-stack .message-icon,
+.fusion-menu-light .message:lower-in-stack .message-icon,
+.fusion-menu-light .message:second-in-stack .message-source-icon,
+.fusion-menu-light .message:lower-in-stack .message-source-icon { width: 0; height: 0; margin: 0; padding: 0; }

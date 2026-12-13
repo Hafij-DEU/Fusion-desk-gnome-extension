@@ -2,6 +2,9 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v59 — 2026-12-13
+- Improved: in light mode, the notifications and calendar menu use the Control Center's soft see-through cards instead of solid white boxes and white day circles.
+
 ## v58 — 2026-12-13
 - Fixed: the start menu turned solid white a few seconds after login or while you worked, whenever another extension (GSConnect) loaded its stylesheet. It now stays see-through.
 
