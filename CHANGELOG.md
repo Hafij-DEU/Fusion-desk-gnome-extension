@@ -2,6 +2,9 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v60 — 2026-12-14
+- Fixed: start menu, Control Center, quick settings and other Lumina Blush glass had a grey tint. The drop shadow under the card showed through the see-through glass; it is gone, so the glass now shows the wallpaper's true colours.
+
 ## v59 — 2026-12-13
 - Improved: in light mode, the notifications and calendar menu use the Control Center's soft see-through cards instead of solid white boxes and white day circles.
 
