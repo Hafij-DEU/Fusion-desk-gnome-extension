@@ -2,6 +2,9 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v62 — 2026-12-14
+- Fixed: the start menu, Control Center and other see-through glass showed a second edge at the round corners and a thin grey step along the top. The blur behind the glass now stays inside its edge.
+
 ## v61 — 2026-12-14
 - New: "What's new" in Fusion Desk settings shows the last four releases. It opens once by itself after an update, and the latest changes carry a red NEW tag for three days.
 - Improved: the system monitor menu matches the Fusion Desk look. It uses the Control Center's soft cards, your accent colour for bars, graphs and icons, and the glass of your theme, including Lumina Blush.
