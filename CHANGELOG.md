@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v61 — 2026-12-14
+- New: "What's new" in Fusion Desk settings shows the last four releases. It opens once by itself after an update, and the latest changes carry a red NEW tag for three days.
+- Improved: the system monitor menu matches the Fusion Desk look. It uses the Control Center's soft cards, your accent colour for bars, graphs and icons, and the glass of your theme, including Lumina Blush.
+- Improved: the Settings button at the top of the Control Center opens Harbor Settings when it is installed, and GNOME Settings otherwise.
+
 ## v60 — 2026-12-14
 - Fixed: start menu, Control Center, quick settings and other Lumina Blush glass had a grey tint. The drop shadow under the card showed through the see-through glass; it is gone, so the glass now shows the wallpaper's true colours.
 

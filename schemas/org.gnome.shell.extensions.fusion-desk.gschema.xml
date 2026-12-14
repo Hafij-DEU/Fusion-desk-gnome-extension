@@ -306,6 +306,9 @@
       <default>'START'</default><summary>Control centre button: after the start button or at the left edge of the taskbar (panel opens on the left), in the tray, or on the clock (clicking the clock opens it)</summary>
     </key>
     <key name="deepin-launcher-icon" type="s"><default>''</default><summary>Launcher button icon: theme icon name or image path (empty = built-in)</summary></key>
+    <key name="whats-new-seen-version" type="s"><default>''</default><summary>Internal: Fusion Desk version whose "What's new" was last shown</summary></key>
+    <key name="whats-new-since" type="x"><default>0</default><summary>Internal: when that version first ran (Unix seconds); its changes carry a NEW tag for three days</summary></key>
+    <key name="prefs-open-page" type="s"><default>''</default><summary>Internal: settings page to show the next time the settings window opens (cleared once shown)</summary></key>
 
   </schema>
 </schemalist>

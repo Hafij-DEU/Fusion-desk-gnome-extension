@@ -40,6 +40,7 @@ import {PortalShortcuts} from './lib/portalShortcuts.js';
 import {TaskView, SearchButton} from './lib/searchTaskView.js';
 import {ControlCentreButton, LauncherButton} from './lib/desktop/panelButtons.js';
 import {dailyPoint} from './lib/restorePoints.js';
+import {showWhatsNewOnUpdate} from './lib/whatsNew.js';
 
 // Modules that own a panel actor. `keys` are setting prefixes that force a rebuild.
 const MODULES = {
@@ -137,6 +138,8 @@ export default class FusionDeskExtension extends Extension {
             dailyPoint(this._settings);
             return GLib.SOURCE_REMOVE;
         });
+        // First run of a new version: open "What's new" once.
+        this._whatsNewCleanup = showWhatsNewOnUpdate(this, this._settings);
         // State that survives module rebuilds (e.g. clipboard history, timers).
         this.state = {};
         this._running = false;
@@ -280,6 +283,8 @@ export default class FusionDeskExtension extends Extension {
             GLib.source_remove(this._dailyPointId);
             this._dailyPointId = 0;
         }
+        this._whatsNewCleanup?.();
+        this._whatsNewCleanup = null;
         global.settings.disconnectObject(this);
         if (this._running)
             this._stop();

@@ -18,6 +18,7 @@ import {screenTextGroup} from './lib/prefsScreenText.js';
 import {readSnapshot, restoreSnapshot, saveSnapshot, savedLabel} from './lib/snapshot.js';
 import {restorePointsGroup} from './lib/prefsRestorePoints.js';
 import {autoPoint} from './lib/restorePoints.js';
+import {whatsNewPage} from './lib/prefsWhatsNew.js';
 
 const BOXES = ['left', 'center', 'right'];
 const BOX_LABELS = ['Left', 'Center', 'Right'];
@@ -82,6 +83,17 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
         this._addWidgetsPage(window, s);
         this._addSystemPage(window, s);
         this._addAboutPage(window, s);
+        this._whatsNew = whatsNewPage(s, this._version());
+        window.add(this._whatsNew);
+        // Opened by the shell after an update: show What's new first.
+        if (s.get_string('prefs-open-page') === 'whats-new') {
+            s.set_string('prefs-open-page', '');
+            window.set_visible_page(this._whatsNew);
+        }
+    }
+
+    _version() {
+        return String(this.metadata['version-name'] ?? this.metadata.version ?? '');
     }
 
     /** Panel position, shape, pills, auto-hide and the order of its items. */
@@ -613,6 +625,11 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
             css_classes: ['dim-label'], wrap: true, justify: Gtk.Justification.CENTER}));
         head.add(box);
         page.add(head);
+        const news = new Adw.ActionRow({title: "What's new", subtitle: 'Changes in this version and the three before it', activatable: true});
+        news.add_prefix(new Gtk.Image({icon_name: 'starred-symbolic'}));
+        news.add_suffix(new Gtk.Image({icon_name: 'go-next-symbolic'}));
+        news.connect('activated', () => window.set_visible_page(this._whatsNew));
+        page.add(group('', [news]));
         page.add(shortcutsGroup(s));
         const link = (title, subtitle, uri) => {
             const row = new Adw.ActionRow({title, subtitle, activatable: true});
