@@ -2,6 +2,31 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v69 — 2026-12-22
+- Fixed: status icons you switched off (Bluetooth, brightness, microphone and others) came back in the panel after a restart or login. They now stay hidden.
+
+## v68 — 2026-12-15
+- New: Fusion Desk Companion 68 adds a one-time 'Unlock keyring with Face Unlock' setup on the Face Unlock page to stop the login keyring prompt after biometric unlock.
+
+## v67 — 2026-12-15
+- New: Fusion Desk Companion 67 adds a live mirrored 320×240 webcam preview with face-detection box and progress bar during Face Unlock enrollment and testing, using self-hosted ONNX models from Hafij-DEU/harbor.
+
+## v66 — 2026-12-15
+- New: Fusion Desk Companion 66 opens What's new once by itself after an update.
+- New: Fusion Desk Companion 66 adds the panel colours, Task View button, start menu and custom Lumina colour settings.
+
+## v65 — 2026-12-15
+- New: Fusion Desk Companion 65 adds a dedicated Face Unlock (PAM) page synced with Harbor Settings: enroll your face via webcam, live test recognition, and toggle Face Unlock for login/lock screen and sudo with password fallback.
+- Improved: The Quick Settings Hotspot toggle now sits immediately after Wi-Fi on the top row.
+
+## v64 — 2026-12-15
+- New: Mobile Hotspot toggle in Quick Settings (right next to Wi-Fi, Bluetooth, and Caffeine) shares internet over a concurrent virtual AP without dropping your router Wi-Fi.
+- New: Fusion Desk Companion 64 adds a dedicated Hotspot page with On/Off, Quick Settings visibility toggle, editable network name and password, and a scannable Wi-Fi QR code.
+
+## v63 — 2026-12-14
+- Improved: The battery menu has a new look: an icon, the charge level with a bar and a health pill, and power and charging modes as rows with an icon and a short hint. The chosen mode is filled with your accent colour.
+- Improved: With Lumina Blush, quick settings tiles that are on are filled with your accent colour, tiles that are off are softly tinted, the top buttons are outlined and the battery shows as a pill.
+
 ## v62 — 2026-12-14
 - Fixed: the start menu, Control Center and other see-through glass showed a second edge at the round corners and a thin grey step along the top. The blur behind the glass now stays inside its edge.
 
