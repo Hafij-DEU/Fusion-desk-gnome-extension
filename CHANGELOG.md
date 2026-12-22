@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v70 — 2026-12-23
+- New: Blush is its own switch, in Fusion Desk Companion (Glass page) and Harbor Settings (Glass effects). It gives any glass style and any colours, such as Lumina with System accent, the see-through frosted look.
+- Removed: the Blush Glass preset. The Blush switch replaces it and keeps your style and colours.
+
 ## v69 — 2026-12-22
 - Fixed: status icons you switched off (Bluetooth, brightness, microphone and others) came back in the panel after a restart or login. They now stay hidden.
 

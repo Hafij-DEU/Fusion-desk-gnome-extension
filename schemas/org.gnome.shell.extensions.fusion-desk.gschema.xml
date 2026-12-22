@@ -110,6 +110,7 @@
       <range min="10" max="100"/>
       <default>75</default><summary>Opacity of glass menus, start menu, control centre and launcher (percent); below 100 they blur what is behind</summary>
     </key>
+    <key name="glass-blush" type="b"><default>false</default><summary>Blush: see-through frosted glass, for every glass style and colour set</summary></key>
     <key name="glass-see-through" type="i">
       <range min="0" max="100"/>
       <default>70</default><summary>Lumina Blush: how see-through menus, start menu and panels are (percent; higher shows more of the blurred wallpaper)</summary>
