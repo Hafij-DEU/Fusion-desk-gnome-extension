@@ -1023,11 +1023,55 @@
 .fusion-cc-switch-dot { width: 8px; height: 8px; border-radius: 99px; background-color: rgba(127, 127, 127, 0.5); }
 .fusion-cc-switch:checked .fusion-cc-switch-dot { background-color: -st-accent-fg-color; }
 
-/* Standalone battery button and its menu. */
-.fusion-battery-head { padding: 10px 16px 8px 16px; }
-.fusion-battery-big { font-size: 22pt; font-weight: bold; }
-.fusion-battery-status { font-weight: bold; }
-.fusion-battery-details { font-size: 9pt; padding-top: 2px; }
+/* Standalone battery button and its menu: an icon tile, the level, a
+   health pill and a bar; modes as icon rows, the chosen one in the accent. */
+.fusion-battery-head { padding: 10px 14px 6px 14px; }
+.fusion-battery-head-box { spacing: 10px; }
+.fusion-battery-head-top { spacing: 12px; }
+.fusion-battery-tile {
+    width: 40px; height: 40px; border-radius: 12px;
+    background-color: st-transparentize(-st-accent-color, 0.82);
+}
+.fusion-battery-tile-icon { icon-size: 20px; color: -st-accent-color; }
+.fusion-battery-big { font-size: 20pt; font-weight: bold; }
+.fusion-battery-status { font-size: 9.5pt; color: rgba(127, 127, 127, 1); }
+.fusion-battery-pill {
+    padding: 3px 10px; border-radius: 99px; font-size: 9pt;
+    background-color: rgba(127, 127, 127, 0.14);
+}
+.fusion-battery-track { height: 6px; border-radius: 3px; background-color: rgba(127, 127, 127, 0.22); }
+.fusion-battery-fill { height: 6px; border-radius: 3px; background-color: -st-accent-color; }
+.fusion-battery-fill.low { background-color: #e5484d; }
+.fusion-battery-details { font-size: 9pt; color: rgba(127, 127, 127, 1); }
+.fusion-battery-choice { spacing: 12px; padding: 8px 12px; margin: 1px 6px; border-radius: 12px; }
+.fusion-battery-choice .popup-menu-ornament { width: 0; }
+.fusion-battery-choice-icon { icon-size: 18px; }
+.fusion-battery-choice-title { font-weight: bold; }
+.fusion-battery-choice-hint { font-size: 9pt; color: rgba(127, 127, 127, 1); }
+.fusion-battery-choice.active { background-color: -st-accent-color; color: -st-accent-fg-color; }
+.fusion-battery-choice.active .fusion-battery-choice-hint { color: st-transparentize(-st-accent-fg-color, 0.25); }
+.fusion-battery-choice.active:hover, .fusion-battery-choice.active:focus { background-color: st-lighten(-st-accent-color, 6%); }
+/* Light and dark glass menus: the theme's text colour, slightly faded. */
+.fusion-menu-light .fusion-battery-status, .fusion-menu-light .fusion-battery-details,
+.fusion-menu-light .fusion-battery-choice-hint { color: rgba(31, 31, 35, 0.66); }
+.fusion-menu-light .fusion-battery-pill { background-color: rgba(31, 31, 35, 0.07); }
+.fusion-menu-dark .fusion-battery-choice-hint, .fusion-menu-dark .fusion-battery-pill { color: rgba(255, 255, 255, 0.72); }
+.fusion-menu-dark .fusion-battery-pill { background-color: rgba(255, 255, 255, 0.10); }
+.fusion-menu-dark .fusion-battery-tile-icon { color: st-lighten(-st-accent-color, 15%); }
+/* Lumina Blush: thin glass pill, the chosen row stays solid accent. */
+.fusion-blush .fusion-battery-pill { background-color: rgba(255, 255, 255, 0.26); border: 1px solid rgba(255, 255, 255, 0.42); color: #262028; }
+.fusion-blush .fusion-battery-status, .fusion-blush .fusion-battery-details,
+.fusion-blush .fusion-battery-choice-hint { color: rgba(38, 32, 40, 0.62); }
+.fusion-blush .fusion-battery-track { background-color: rgba(38, 32, 40, 0.10); }
+.fusion-blush-dark .fusion-battery-pill { background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10); color: #f2eef2; }
+.fusion-blush-dark .fusion-battery-status, .fusion-blush-dark .fusion-battery-details,
+.fusion-blush-dark .fusion-battery-choice-hint { color: rgba(242, 238, 242, 0.62); }
+.fusion-blush-dark .fusion-battery-track { background-color: rgba(255, 255, 255, 0.12); }
+.fusion-blush .fusion-battery-choice.active .fusion-battery-choice-hint,
+.fusion-blush-dark .fusion-battery-choice.active .fusion-battery-choice-hint { color: st-transparentize(-st-accent-fg-color, 0.25); }
+.fusion-battery-settings { spacing: 12px; padding: 10px 12px; margin: 4px 6px 2px; border-radius: 12px; }
+.fusion-battery-settings .popup-menu-ornament { width: 0; }
+.fusion-battery-settings-next { icon-size: 14px; color: rgba(127, 127, 127, 1); }
 
 /* Connected gadgets in the battery menu (earbuds show each side). */
 .fusion-battery-device { spacing: 10px; }
@@ -1264,6 +1308,85 @@
 .fusion-blush .fusion-search:focus,
 .fusion-blush-dark .fusion-search:focus { box-shadow: inset 0 0 0 1px st-transparentize(-st-accent-color, 0.6); }
 
+/* ==== Lumina Blush quick settings, Fusion Desk look =====================
+   Solid accent tiles when on (the arrow one shade deeper), soft tinted
+   tiles when off, outlined round-cornered buttons, a battery pill and
+   sliders with a white knob. Later than the Blush block above: wins. */
+.fusion-blush .quick-toggle, .fusion-blush-dark .quick-toggle { border-radius: 16px; box-shadow: none; }
+.fusion-blush .quick-toggle-has-menu .quick-toggle:ltr,
+.fusion-blush-dark .quick-toggle-has-menu .quick-toggle:ltr { border-radius: 16px 0 0 16px; }
+.fusion-blush .quick-toggle-has-menu .quick-toggle:rtl,
+.fusion-blush-dark .quick-toggle-has-menu .quick-toggle:rtl { border-radius: 0 16px 16px 0; }
+.fusion-blush .quick-toggle-has-menu .quick-toggle:ltr:last-child,
+.fusion-blush .quick-toggle-has-menu .quick-toggle:rtl:last-child,
+.fusion-blush-dark .quick-toggle-has-menu .quick-toggle:ltr:last-child,
+.fusion-blush-dark .quick-toggle-has-menu .quick-toggle:rtl:last-child { border-radius: 16px; }
+.fusion-blush .quick-toggle { background-color: rgba(38, 32, 40, 0.06); border: 1px solid transparent; color: #262028; }
+.fusion-blush .quick-toggle:hover { background-color: rgba(38, 32, 40, 0.10); }
+.fusion-blush-dark .quick-toggle { background-color: rgba(255, 255, 255, 0.07); border: 1px solid transparent; color: #f2eef2; }
+.fusion-blush-dark .quick-toggle:hover { background-color: rgba(255, 255, 255, 0.12); }
+.fusion-blush .quick-toggle:checked, .fusion-blush-dark .quick-toggle:checked {
+  background-color: -st-accent-color; color: -st-accent-fg-color; border-color: transparent; box-shadow: none;
+}
+.fusion-blush .quick-toggle:checked:hover, .fusion-blush-dark .quick-toggle:checked:hover { background-color: st-lighten(-st-accent-color, 6%); }
+.fusion-blush .quick-toggle:checked .quick-toggle-icon,
+.fusion-blush-dark .quick-toggle:checked .quick-toggle-icon { color: -st-accent-fg-color; }
+.fusion-blush .quick-toggle:checked .quick-toggle-subtitle,
+.fusion-blush-dark .quick-toggle:checked .quick-toggle-subtitle { color: st-transparentize(-st-accent-fg-color, 0.2); }
+.fusion-blush .quick-toggle-has-menu:checked .quick-toggle-separator,
+.fusion-blush-dark .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: transparent; }
+/* Top row: outlined buttons, the battery as a pill. */
+.fusion-blush .quick-settings .icon-button, .fusion-blush-dark .quick-settings .icon-button {
+  border-radius: 10px; background-color: transparent; box-shadow: none;
+}
+.fusion-blush .quick-settings .icon-button { border: 1px solid rgba(38, 32, 40, 0.20); }
+.fusion-blush-dark .quick-settings .icon-button { border: 1px solid rgba(255, 255, 255, 0.16); }
+.fusion-blush .quick-settings .icon-button:hover { background-color: rgba(38, 32, 40, 0.07); }
+.fusion-blush-dark .quick-settings .icon-button:hover { background-color: rgba(255, 255, 255, 0.08); }
+/* Joined menu arrow on split toggles (after .icon-button so it wins). */
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button,
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button {
+  border: 1px solid transparent; box-shadow: none;
+}
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:ltr,
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 16px 16px 0; }
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:rtl,
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 16px 0 0 16px; }
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button { background-color: rgba(38, 32, 40, 0.06); color: #262028; }
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:hover { background-color: rgba(38, 32, 40, 0.10); }
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button { background-color: rgba(255, 255, 255, 0.07); color: #f2eef2; }
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:hover { background-color: rgba(255, 255, 255, 0.12); }
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: st-darken(-st-accent-color, 8%); color: -st-accent-fg-color; border-color: transparent; box-shadow: none;
+}
+.fusion-blush .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover,
+.fusion-blush-dark .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover { background-color: st-darken(-st-accent-color, 3%); }
+/* Keep slider icon/menu buttons (sound, mic) outlined like the top row. */
+.fusion-blush .quick-settings .quick-slider .icon-button,
+.fusion-blush-dark .quick-settings .quick-slider .icon-button {
+  border-radius: 10px; background-color: transparent; box-shadow: none;
+}
+.fusion-blush .quick-settings .quick-slider .icon-button { border: 1px solid rgba(38, 32, 40, 0.20); color: #262028; }
+.fusion-blush-dark .quick-settings .quick-slider .icon-button { border: 1px solid rgba(255, 255, 255, 0.16); color: #f2eef2; }
+.fusion-blush .quick-settings .quick-slider .icon-button:hover { background-color: rgba(38, 32, 40, 0.07); }
+.fusion-blush-dark .quick-settings .quick-slider .icon-button:hover { background-color: rgba(255, 255, 255, 0.08); }
+.fusion-blush .quick-settings-system-item .power-item,
+.fusion-blush-dark .quick-settings-system-item .power-item { border-radius: 99px; border: none; font-weight: bold; }
+.fusion-blush .quick-settings-system-item .power-item { background-color: rgba(38, 32, 40, 0.07); }
+.fusion-blush-dark .quick-settings-system-item .power-item { background-color: rgba(255, 255, 255, 0.08); }
+/* All popups (Quick Settings, SysMon, Battery, Calendar): subtle outline so they don't blend into light/dark windows. */
+.fusion-blush .popup-menu-content,
+.fusion-blush .quick-settings { border: 1px solid rgba(38, 32, 40, 0.18); }
+.fusion-blush-dark .popup-menu-content,
+.fusion-blush-dark .quick-settings { border: 1px solid rgba(255, 255, 255, 0.16); }
+/* Sliders: thin track, accent fill, accent knob on light / white on dark. */
+.fusion-blush .quick-settings .slider, .fusion-blush-dark .quick-settings .slider {
+  -barlevel-height: 4px; -slider-handle-radius: 9px;
+}
+.fusion-blush .quick-settings .slider { color: -st-accent-color; }
+.fusion-blush-dark .quick-settings .slider { color: #ffffff; }
+
 /* Frosted taskbar pills (Fusion Desk Companion › Glass › Frosted pills,
    setting glass-frosted-pills): the same thin glass as the controls. */
 .fusion-blush.fusion-frosted-pills #panel.fusion-panel.fusion-pills .panel-button.fusion-tray,
@@ -1296,10 +1419,12 @@
     border-color: st-transparentize(-st-accent-color, 0.62);
 }
 
-/* Panel menus (quick settings, calendar, tray menus) float free of the
-   taskbar like cards, while menu-gap is above 0 (lib/panelLayout.js). */
+/* Panel menus (quick settings, calendar, tray menus) sit at a consistent,
+   minimal gap above the taskbar. */
 .fusion-float-menus .popup-menu-boxpointer,
-.fusion-float-menus .candidate-popup-boxpointer { -boxpointer-gap: 10px; -arrow-rise: 10px; }
+.fusion-float-menus .candidate-popup-boxpointer,
+.fusion-blush .popup-menu-boxpointer,
+.fusion-blush-dark .popup-menu-boxpointer { -boxpointer-gap: 4px; -arrow-rise: 0px; }
 
 /* Light glass menus: GNOME's calendar and notifications use the Control
    Center's card shading (soft translucent white, no white day circles)

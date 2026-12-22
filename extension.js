@@ -20,6 +20,7 @@ import {ClipboardHistory} from './lib/clipboard.js';
 import {ScreenshotButton, ShowDesktop} from './lib/buttons.js';
 import {Clock} from './lib/clock.js';
 import {Caffeine} from './lib/caffeine.js';
+import {MobileHotspot} from './lib/hotspot.js';
 import {AutoHide} from './lib/autohide.js';
 import {SecondaryPanels} from './lib/multiMonitor.js';
 import {AppHubButton, destroyStore} from './lib/menu/appHub.js';
@@ -70,6 +71,7 @@ const MODULES = {
     // Not placed in the layout.
     clock: {cls: Clock, visible: null, keys: ['clock-']},
     caffeine: {cls: Caffeine, visible: 'caffeine-visible', keys: []},
+    hotspot: {cls: MobileHotspot, visible: 'hotspot-visible', keys: []},
     // Picture-in-picture windows and chosen apps stay on top (options apply live).
     pip: {cls: PipOnTop, visible: null, keys: ['ontop-hotkey']},
     // Super+Alt+P: picture-in-picture of a screen area (lib/linux-pip).

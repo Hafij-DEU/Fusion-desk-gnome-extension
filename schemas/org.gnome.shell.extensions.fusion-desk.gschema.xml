@@ -22,6 +22,7 @@
     <key name="apphub-visible" type="b"><default>false</default><summary>Show the App Hub button (opens the App Hub download page when App Hub is missing)</summary></key>
     <key name="screenshot-visible" type="b"><default>false</default><summary>Show screenshot button</summary></key>
     <key name="desktop-visible" type="b"><default>true</default><summary>Show the show-desktop button</summary></key>
+    <key name="hotspot-visible" type="b"><default>true</default><summary>Show the Mobile Hotspot toggle in Quick Settings</summary></key>
     <key name="hidden-indicators" type="as"><default>[]</default><summary>Built-in status icons to hide (network, bluetooth, volume, microphone, battery, battery-percentage, …)</summary></key>
     <key name="pip-on-top" type="b"><default>true</default><summary>Keep every app's picture-in-picture window above other windows</summary></key>
     <key name="pip-all-workspaces" type="b"><default>true</default><summary>Show picture-in-picture windows on every workspace</summary></key>

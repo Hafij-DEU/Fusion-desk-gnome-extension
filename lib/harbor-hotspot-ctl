@@ -1,0 +1,214 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STATE_DIR="/run/harbor-hotspot"
+CFG_DIR="${HOME}/.config/harbor"
+CFG_FILE="${CFG_DIR}/hotspot.json"
+
+read_creds() {
+  local ssid="" pass=""
+  if [ -f "$CFG_FILE" ]; then
+    ssid="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("ssid",""))' "$CFG_FILE" 2>/dev/null || true)"
+    pass="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("password",""))' "$CFG_FILE" 2>/dev/null || true)"
+  fi
+  if [ -z "$ssid" ] || [[ "$ssid" == DIRECT-HB-* ]]; then
+    local host
+    host="$(hostname 2>/dev/null | tr -cd '[:alnum:]-_' | cut -c1-20)"
+    ssid="${host:-Harbor}-Hotspot"
+  fi
+  if [ "${#pass}" -lt 8 ]; then
+    pass="harbor$(date +%S%M)"
+  fi
+  mkdir -p "$CFG_DIR"
+  python3 -c 'import json,sys; json.dump({"ssid":sys.argv[1],"password":sys.argv[2]}, open(sys.argv[3],"w"), indent=2)' "$ssid" "$pass" "$CFG_FILE" 2>/dev/null || true
+  printf '%s\t%s\n' "$ssid" "$pass"
+}
+
+is_active() {
+  [ -f "$STATE_DIR/iface" ] && [ -f "$STATE_DIR/hostapd.pid" ] || return 1
+  local iface pid
+  iface="$(tr -d '[:space:]' < "$STATE_DIR/iface")"
+  pid="$(tr -d '[:space:]' < "$STATE_DIR/hostapd.pid")"
+  [ -n "$iface" ] && [ -n "$pid" ] && [ -d "/proc/$pid" ] && [ -e "/sys/class/net/$iface" ] || return 1
+  iw dev "$iface" info 2>/dev/null | grep -q "channel "
+}
+
+case "${1:-status}" in
+  status)
+    IFS=$'\t' read -r ssid pass < <(read_creds)
+    if is_active; then
+      [ -r "$STATE_DIR/ssid" ] && ssid="$(tr -d '\r\n' < "$STATE_DIR/ssid")"
+      [ -r "$STATE_DIR/password" ] && pass="$(tr -d '\r\n' < "$STATE_DIR/password")"
+      printf 'active\t%s\t%s\n' "$ssid" "$pass"
+    else
+      printf 'inactive\t%s\t%s\n' "$ssid" "$pass"
+    fi
+    ;;
+
+  off)
+    nmcli connection delete id "Harbor Hotspot" >/dev/null 2>&1 || true
+    if [ -d "$STATE_DIR" ] || [ -e /sys/class/net/harbor-ap0 ]; then
+      pkexec sh -c '
+STATE_DIR="/run/harbor-hotspot"
+for pf in "$STATE_DIR/dnsmasq.pid" "$STATE_DIR/hostapd.pid"; do
+  [ -f "$pf" ] && kill "$(cat "$pf")" 2>/dev/null || true
+done
+GO_IF="$(cat "$STATE_DIR/iface" 2>/dev/null || echo harbor-ap0)"
+UPLINK="$(cat "$STATE_DIR/uplink" 2>/dev/null || true)"
+if [ -n "$GO_IF" ]; then
+  iptables -D INPUT -i "$GO_IF" -p udp --dport 67:68 -j ACCEPT 2>/dev/null || true
+  iptables -D INPUT -i "$GO_IF" -s 10.42.10.0/24 -j ACCEPT 2>/dev/null || true
+  if [ -n "$UPLINK" ]; then
+    iptables -D FORWARD -i "$GO_IF" -o "$UPLINK" -j ACCEPT 2>/dev/null || true
+    iptables -D FORWARD -i "$UPLINK" -o "$GO_IF" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT 2>/dev/null || true
+    iptables -t nat -D POSTROUTING -s 10.42.10.0/24 -o "$UPLINK" -j MASQUERADE 2>/dev/null || true
+  fi
+  ip link set "$GO_IF" down 2>/dev/null || true
+  /usr/sbin/iw dev "$GO_IF" del 2>/dev/null || iw dev "$GO_IF" del 2>/dev/null || true
+fi
+rm -rf "$STATE_DIR"
+'
+    fi
+    ;;
+
+  on)
+    if is_active; then
+      exit 0
+    fi
+    IFS=$'\t' read -r ssid pass < <(read_creds)
+    dev="$(nmcli -t -f DEVICE,TYPE,STATE device status 2>/dev/null | awk -F: '$2=="wifi" && $3=="connected" && $1!="harbor-ap0"{print $1; exit}')"
+    if [ -z "$dev" ]; then
+      dev="$(nmcli -t -f DEVICE,TYPE device status 2>/dev/null | awk -F: '$2=="wifi" && $1!="harbor-ap0"{print $1; exit}')"
+      [ -n "$dev" ] || { echo "No Wi-Fi adapter found." >&2; exit 1; }
+      nmcli connection delete id "Harbor Hotspot" >/dev/null 2>&1 || true
+      nmcli device wifi hotspot ifname "$dev" con-name "Harbor Hotspot" ssid "$ssid" band bg password "$pass"
+      exit 0
+    fi
+    uuid="$(nmcli -t -f UUID,TYPE,DEVICE connection show --active 2>/dev/null | awk -F: -v d="$dev" '$2~/wireless|wifi/ && $3==d {print $1; exit}')"
+    chan_info="$(iw dev "$dev" info 2>/dev/null | sed -n 's/.*channel \([0-9]*\) (\([0-9]*\) MHz).*/\1 \2/p' | head -n1)"
+    chan="${chan_info%% *}"
+    freq="${chan_info##* }"
+    if [ -n "$freq" ] && [ "$freq" -ge 5000 ] 2>/dev/null && [ -n "$uuid" ]; then
+      nmcli connection modify uuid "$uuid" 802-11-wireless.band bg >/dev/null 2>&1 || true
+      nmcli connection up uuid "$uuid" >/dev/null 2>&1 || true
+      sleep 1.2
+      chan_info="$(iw dev "$dev" info 2>/dev/null | sed -n 's/.*channel \([0-9]*\) (\([0-9]*\) MHz).*/\1 \2/p' | head -n1)"
+      chan="${chan_info%% *}"
+    fi
+    if ! [ -n "$chan" ] || ! [ "$chan" -ge 1 ] 2>/dev/null || ! [ "$chan" -le 13 ] 2>/dev/null; then
+      chan="6"
+    fi
+
+    pkexec sh -c '
+set -e
+DEV="$1"; SSID="$2"; PASS="$3"; CHAN="$4"
+AP_IF="harbor-ap0"
+STATE_DIR="/run/harbor-hotspot"
+mkdir -p "$STATE_DIR"
+chmod 755 "$STATE_DIR"
+
+HOSTAPD_BIN="$(command -v hostapd || echo /usr/sbin/hostapd)"
+if [ ! -x "$HOSTAPD_BIN" ]; then
+  DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || true
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends hostapd >/dev/null 2>&1
+  systemctl disable --now hostapd >/dev/null 2>&1 || true
+  HOSTAPD_BIN="$(command -v hostapd || echo /usr/sbin/hostapd)"
+fi
+
+NM_CONF="/etc/NetworkManager/conf.d/99-harbor-ap.conf"
+if [ ! -f "$NM_CONF" ]; then
+  printf "[keyfile]\nunmanaged-devices=interface-name:harbor-ap0\n" > "$NM_CONF"
+  nmcli general reload >/dev/null 2>&1 || true
+fi
+
+for pf in "$STATE_DIR/dnsmasq.pid" "$STATE_DIR/hostapd.pid"; do
+  [ -f "$pf" ] && kill "$(cat "$pf")" 2>/dev/null || true
+  rm -f "$pf"
+done
+if [ -e "/sys/class/net/$AP_IF" ]; then
+  ip link set "$AP_IF" down 2>/dev/null || true
+  /usr/sbin/iw dev "$AP_IF" del 2>/dev/null || iw dev "$AP_IF" del 2>/dev/null || true
+fi
+
+BASE_MAC="$(cat "/sys/class/net/$DEV/address" 2>/dev/null || echo "02:11:22:33:44:55")"
+IFS=: read -r m0 m1 m2 m3 m4 m5 <<EOF
+$BASE_MAC
+EOF
+b0=$(( (0x$m0 & 254) | 2 ))
+b5=$(( 0x$m5 ^ 4 ))
+AP_MAC="$(printf "%02x:%s:%s:%s:%s:%02x" "$b0" "$m1" "$m2" "$m3" "$m4" "$b5")"
+
+(/usr/sbin/iw dev "$DEV" interface add "$AP_IF" type __ap 2>/dev/null || iw dev "$DEV" interface add "$AP_IF" type __ap)
+nmcli device set "$AP_IF" managed no >/dev/null 2>&1 || true
+ip link set dev "$AP_IF" down 2>/dev/null || true
+ip link set dev "$AP_IF" address "$AP_MAC" 2>/dev/null || true
+
+cat > "$STATE_DIR/hostapd.conf" <<EOF
+interface=$AP_IF
+driver=nl80211
+ssid=$SSID
+hw_mode=g
+channel=$CHAN
+ieee80211n=1
+wmm_enabled=1
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=$PASS
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+EOF
+chmod 600 "$STATE_DIR/hostapd.conf"
+
+rm -f "$STATE_DIR/hostapd.log"
+"$HOSTAPD_BIN" -B -P "$STATE_DIR/hostapd.pid" -f "$STATE_DIR/hostapd.log" "$STATE_DIR/hostapd.conf"
+sleep 0.6
+if [ ! -f "$STATE_DIR/hostapd.pid" ] || ! kill -0 "$(cat "$STATE_DIR/hostapd.pid")" 2>/dev/null || ! iw dev "$AP_IF" info 2>/dev/null | grep -q "channel "; then
+  tail -n 10 "$STATE_DIR/hostapd.log" >&2 2>/dev/null || echo "hostapd failed on $AP_IF" >&2
+  /usr/sbin/iw dev "$AP_IF" del 2>/dev/null || iw dev "$AP_IF" del 2>/dev/null || true
+  exit 1
+fi
+
+ip addr flush dev "$AP_IF" 2>/dev/null || true
+ip addr add 10.42.10.1/24 dev "$AP_IF"
+ip link set "$AP_IF" up
+
+UPLINK="$(ip route show default 2>/dev/null | awk "{for(i=1;i<=NF;i++) if(\$i==\"dev\"){print \$(i+1); exit}}")"
+[ -n "$UPLINK" ] || UPLINK="$DEV"
+
+sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
+iptables -C INPUT -i "$AP_IF" -p udp --dport 67:68 -j ACCEPT 2>/dev/null || iptables -I INPUT 1 -i "$AP_IF" -p udp --dport 67:68 -j ACCEPT
+iptables -C INPUT -i "$AP_IF" -s 10.42.10.0/24 -j ACCEPT 2>/dev/null || iptables -I INPUT 1 -i "$AP_IF" -s 10.42.10.0/24 -j ACCEPT
+iptables -C FORWARD -i "$AP_IF" -o "$UPLINK" -j ACCEPT 2>/dev/null || iptables -I FORWARD 1 -i "$AP_IF" -o "$UPLINK" -j ACCEPT
+iptables -C FORWARD -i "$UPLINK" -o "$AP_IF" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT 2>/dev/null || iptables -I FORWARD 1 -i "$UPLINK" -o "$AP_IF" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -t nat -C POSTROUTING -s 10.42.10.0/24 -o "$UPLINK" -j MASQUERADE 2>/dev/null || iptables -t nat -I POSTROUTING 1 -s 10.42.10.0/24 -o "$UPLINK" -j MASQUERADE
+
+/usr/sbin/dnsmasq \
+  --conf-file=/dev/null \
+  --interface="$AP_IF" \
+  --bind-interfaces \
+  --except-interface=lo \
+  --listen-address=10.42.10.1 \
+  --port=0 \
+  --no-resolv \
+  --no-hosts \
+  --dhcp-range=10.42.10.10,10.42.10.200,255.255.255.0,12h \
+  --dhcp-option=option:router,10.42.10.1 \
+  --dhcp-option=option:dns-server,1.1.1.1,8.8.8.8 \
+  --dhcp-leasefile="$STATE_DIR/dnsmasq.leases" \
+  --pid-file="$STATE_DIR/dnsmasq.pid"
+
+printf "%s\n" "$AP_IF" > "$STATE_DIR/iface"
+printf "%s\n" "$UPLINK" > "$STATE_DIR/uplink"
+printf "%s\n" "$SSID" > "$STATE_DIR/ssid"
+printf "%s\n" "$PASS" > "$STATE_DIR/password"
+chmod 644 "$STATE_DIR/iface" "$STATE_DIR/uplink" "$STATE_DIR/ssid"
+if [ -n "${PKEXEC_UID:-}" ]; then
+  chown "$PKEXEC_UID" "$STATE_DIR/password" 2>/dev/null || true
+  chmod 600 "$STATE_DIR/password" 2>/dev/null || chmod 644 "$STATE_DIR/password"
+else
+  chmod 644 "$STATE_DIR/password"
+fi
+' -- "$dev" "$ssid" "$pass" "$chan"
+    ;;
+esac

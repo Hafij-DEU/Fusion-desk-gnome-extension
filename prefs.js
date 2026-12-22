@@ -384,6 +384,9 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
         page.add(group('Keep awake', [
             switchRow(s, 'caffeine-visible', 'Caffeine toggle', 'In Quick Settings: keeps the screen awake and blocks suspend'),
         ]));
+        page.add(group('Mobile hotspot', [
+            switchRow(s, 'hotspot-visible', 'Hotspot toggle', 'In Quick Settings: toggle concurrent Wi-Fi + Hotspot without dropping router Wi-Fi'),
+        ]));
 
         // Status icons (top-right system menu), one switch each.
         const status = new Adw.PreferencesGroup({title: 'Status icons',
