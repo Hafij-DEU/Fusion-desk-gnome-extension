@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v71 — 2026-12-24
+- Fixed: text in see-through (Blush) menus vanished over a dark window. Menus now check what is behind them as they open: white text over dark, dark text over light, and slightly firmer glass where both are behind. This covers the start menu, calendar and notifications, quick settings, battery, system monitor, control centre and launcher.
+- Improved: the date above the calendar is easier to read.
+
 ## v70 — 2026-12-23
 - New: Blush is its own switch, in Fusion Desk Companion (Glass page) and Harbor Settings (Glass effects). It gives any glass style and any colours, such as Lumina with System accent, the see-through frosted look.
 - Removed: the Blush Glass preset. The Blush switch replaces it and keeps your style and colours.

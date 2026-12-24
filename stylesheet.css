@@ -1474,3 +1474,107 @@
 .fusion-menu-light .message:lower-in-stack .message-icon,
 .fusion-menu-light .message:second-in-stack .message-source-icon,
 .fusion-menu-light .message:lower-in-stack .message-source-icon { width: 0; height: 0; margin: 0; padding: 0; }
+
+/* ==== White text on see-through glass over something dark ===============
+   Light mode only: lib/backdrop.js puts .fusion-on-dark on the open menu
+   (with .fusion-menu-dark and .fusion-blush-dark) when what is behind it is
+   too dark for black text. GNOME's light theme names these colours one by
+   one, so each needs its light-on-dark twin here. */
+.fusion-on-dark,
+.fusion-on-dark .popup-menu-item,
+.fusion-on-dark .popup-sub-menu .popup-menu-item,
+.fusion-on-dark .popup-inactive-menu-item,
+.fusion-on-dark .background-app-item.popup-inactive-menu-item,
+.fusion-on-dark .slider,
+.fusion-on-dark .toggle-switch,
+.fusion-on-dark .icon-button,
+.fusion-on-dark .button,
+.fusion-on-dark .fusion-sm,
+.fusion-on-dark .fusion-sysmon-chip,
+.fusion-on-dark .fusion-battery-pill { color: #f6f4f6; }
+.fusion-on-dark .popup-menu-item:hover,
+.fusion-on-dark .popup-menu-item:selected,
+.fusion-on-dark .popup-menu-item:checked,
+.fusion-on-dark .popup-menu-item:active,
+.fusion-on-dark .popup-sub-menu .popup-menu-item:hover,
+.fusion-on-dark .popup-sub-menu .popup-menu-item:selected,
+.fusion-on-dark .popup-sub-menu .popup-menu-item:active { color: #ffffff; background-color: rgba(255, 255, 255, 0.13); }
+.fusion-on-dark .popup-sub-menu { background-color: rgba(255, 255, 255, 0.07); }
+.fusion-on-dark .popup-menu-item:insensitive { color: rgba(246, 244, 246, 0.5); background-color: transparent; }
+.fusion-on-dark .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(255, 255, 255, 0.16); }
+.fusion-on-dark .fusion-sm-heading,
+.fusion-on-dark .fusion-sm-item-desc,
+.fusion-on-dark .fusion-sm-empty { color: rgba(246, 244, 246, 0.72); }
+.fusion-on-dark .fusion-sm-windows .fusion-sm-heading { color: inherit; }
+.fusion-on-dark .fusion-sm-letter { color: st-lighten(-st-accent-color, 15%); }
+.fusion-on-dark .fusion-sm-windows .fusion-sm-letter { color: inherit; }
+.fusion-on-dark .fusion-sm-cat:checked, .fusion-on-dark .fusion-sm-chip:checked,
+.fusion-on-dark .fusion-sm-tab:checked, .fusion-on-dark .fusion-sm-rail-item:checked { color: -st-accent-fg-color; }
+.fusion-on-dark StEntry,
+.fusion-on-dark StEntry:hover,
+.fusion-on-dark StEntry:focus { background-color: rgba(255, 255, 255, 0.13); color: #ffffff; caret-color: #ffffff; }
+.fusion-on-dark StEntry StLabel.hint-text { color: rgba(246, 244, 246, 0.7); }
+/* Calendar and notifications: dark glass cards like the light ones. */
+.fusion-on-dark .message,
+.fusion-on-dark .events-button,
+.fusion-on-dark .world-clocks-button,
+.fusion-on-dark .weather-button,
+.fusion-on-dark .calendar { background-color: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.10); box-shadow: none; color: #f6f4f6; }
+.fusion-on-dark .message:hover,
+.fusion-on-dark .events-button:hover,
+.fusion-on-dark .world-clocks-button:hover,
+.fusion-on-dark .weather-button:hover { background-color: rgba(255, 255, 255, 0.15); color: #ffffff; }
+.fusion-on-dark .message .message-header,
+.fusion-on-dark .message .message-header .message-header-content .event-time,
+.fusion-on-dark .events-button .events-box .events-title,
+.fusion-on-dark .events-button .events-box .events-list .event-box .event-time,
+.fusion-on-dark .events-button .events-box .events-list .event-placeholder,
+.fusion-on-dark .world-clocks-button .world-clocks-header,
+.fusion-on-dark .world-clocks-button .world-clocks-header.no-world-clocks,
+.fusion-on-dark .world-clocks-button .world-clocks-grid .world-clocks-timezone,
+.fusion-on-dark .weather-button .weather-box .weather-header-box .weather-header,
+.fusion-on-dark .weather-button .weather-box .weather-header-box .weather-header.no-location,
+.fusion-on-dark .message-list .message-list-placeholder { color: rgba(246, 244, 246, 0.78); }
+.fusion-on-dark .message .message-header .message-expand-button,
+.fusion-on-dark .message .message-header .message-close-button,
+.fusion-on-dark .message-notification-group .message-collapse-button { color: #f6f4f6; background-color: rgba(255, 255, 255, 0.14); }
+.fusion-on-dark .message-media-control { color: #f6f4f6; }
+.fusion-on-dark .message-media-control:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.14); }
+.fusion-on-dark .message-media-control:insensitive { color: rgba(246, 244, 246, 0.45); }
+.fusion-on-dark .calendar .calendar-day,
+.fusion-on-dark .calendar .calendar-day-heading,
+.fusion-on-dark .calendar .calendar-month-header .calendar-month-label,
+.fusion-on-dark .calendar .calendar-month-header .pager-button,
+.fusion-on-dark .datemenu-today-button { background-color: transparent; color: #f6f4f6 !important; }
+.fusion-on-dark .calendar .calendar-day:hover,
+.fusion-on-dark .calendar .calendar-month-header .calendar-month-label:hover,
+.fusion-on-dark .calendar .calendar-month-header .pager-button:hover,
+.fusion-on-dark .datemenu-today-button:hover { background-color: rgba(255, 255, 255, 0.14); }
+.fusion-on-dark .calendar .calendar-day.calendar-weekend { color: rgba(246, 244, 246, 0.75) !important; }
+.fusion-on-dark .calendar .calendar-day.calendar-other-month { color: rgba(246, 244, 246, 0.5) !important; }
+.fusion-on-dark .calendar .calendar-day.calendar-today { background-color: -st-accent-color; color: -st-accent-fg-color !important; }
+.fusion-on-dark .calendar .calendar-week-number { background-color: rgba(255, 255, 255, 0.12); color: rgba(246, 244, 246, 0.75); }
+/* Cards stacked behind the first one stay blank (see the light ones above). */
+.fusion-on-dark .message:second-in-stack { background-color: rgba(255, 255, 255, 0.07); }
+.fusion-on-dark .message:lower-in-stack { background-color: rgba(255, 255, 255, 0.05); }
+.fusion-on-dark .message:second-in-stack, .fusion-on-dark .message:lower-in-stack,
+.fusion-on-dark .message:second-in-stack .message-header, .fusion-on-dark .message:lower-in-stack .message-header,
+.fusion-on-dark .message:second-in-stack .message-source-title, .fusion-on-dark .message:lower-in-stack .message-source-title,
+.fusion-on-dark .message:second-in-stack .message-header .message-header-content, .fusion-on-dark .message:lower-in-stack .message-header .message-header-content,
+.fusion-on-dark .message:second-in-stack .message-header .message-header-content .event-time,
+.fusion-on-dark .message:lower-in-stack .message-header .message-header-content .event-time { color: transparent; }
+.fusion-on-dark .message:second-in-stack .message-header .message-close-button, .fusion-on-dark .message:lower-in-stack .message-header .message-close-button,
+.fusion-on-dark .message:second-in-stack .message-header .message-expand-button, .fusion-on-dark .message:lower-in-stack .message-header .message-expand-button { background-color: transparent; color: transparent; }
+.fusion-on-dark .message:second-in-stack .message-icon, .fusion-on-dark .message:lower-in-stack .message-icon,
+.fusion-on-dark .message:second-in-stack .message-source-icon, .fusion-on-dark .message:lower-in-stack .message-source-icon { width: 0; height: 0; margin: 0; padding: 0; }
+/* Plain buttons (Clear): GNOME's light fill would hide the white label. */
+.fusion-on-dark .message-list-clear-button.button { background-color: rgba(255, 255, 255, 0.14); color: #f6f4f6; }
+.fusion-on-dark .message-list-clear-button.button:hover { background-color: rgba(255, 255, 255, 0.20); }
+.fusion-on-dark .message-list-clear-button.button:insensitive { background-color: rgba(255, 255, 255, 0.07); color: rgba(246, 244, 246, 0.5); }
+.fusion-on-dark .fusion-sysmon-tile-icon { color: st-lighten(-st-accent-color, 15%); }
+/* The launcher's own search field (GNOME's light theme gives it dark text). */
+.fusion-launcher-window.fusion-dark StEntry,
+.fusion-launcher-window.fusion-dark StEntry StLabel.hint-text { color: #f2f2f4; caret-color: #f2f2f4; }
+/* The date over the calendar: GNOME greys it out while today is selected. */
+.fusion-menu-light .datemenu-today-button:insensitive { color: rgba(31, 31, 35, 0.85); }
+.fusion-menu-dark .datemenu-today-button:insensitive { color: rgba(246, 244, 246, 0.85) !important; }
