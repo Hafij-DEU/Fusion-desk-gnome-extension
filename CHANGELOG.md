@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v72 — 2026-12-26
+- New: when picture-in-picture of a screen area or text from a screen area needs packages that are missing (such as mpv), the notification has an Install button. It asks for your password, installs them and starts the feature.
+- Improved: installing from the notification or from Settings also works on a new system whose package lists were never downloaded.
+
 ## v71 — 2026-12-24
 - Fixed: text in see-through (Blush) menus vanished over a dark window. Menus now check what is behind them as they open: white text over dark, dark text over light, and slightly firmer glass where both are behind. This covers the start menu, calendar and notifications, quick settings, battery, system monitor, control centre and launcher.
 - Improved: the date above the calendar is easier to read.
