@@ -42,6 +42,7 @@ import {TaskView, SearchButton} from './lib/searchTaskView.js';
 import {ControlCentreButton, LauncherButton} from './lib/desktop/panelButtons.js';
 import {dailyPoint} from './lib/restorePoints.js';
 import {showWhatsNewOnUpdate} from './lib/whatsNew.js';
+import {Updater} from './lib/updater.js';
 
 // Modules that own a panel actor. `keys` are setting prefixes that force a rebuild.
 const MODULES = {
@@ -63,7 +64,7 @@ const MODULES = {
     overflow: {cls: TrayOverflow, visible: 'overflow-visible', keys: ['panel-position']},
     desktop: {cls: ShowDesktop, visible: 'desktop-visible', keys: []},
     // Buttons of optional features, placed around the start button (see extraElements()).
-    // Harbor Settings app (only while installed), right after the start button.
+    // Reefora Settings app (only while installed), right after the start button.
     winsearch: {cls: SearchButton, visible: null, searchTaskView: true, keys: ['windows-search', 'windows-extras-in-fusion']},
     taskview: {cls: TaskView, visible: 'windows-task-view', searchTaskView: true, keys: ['windows-extras-in-fusion']},
     dlauncher: {cls: LauncherButton, visible: null, feature: 'launcher', keys: ['deepin-launcher-icon', 'deepin-start', 'panel-height']},
@@ -142,6 +143,8 @@ export default class FusionDeskExtension extends Extension {
         });
         // First run of a new version: open "What's new" once.
         this._whatsNewCleanup = showWhatsNewOnUpdate(this, this._settings);
+        // Once a day: offer a newer version.
+        this._updater = new Updater(this, this._settings);
         // State that survives module rebuilds (e.g. clipboard history, timers).
         this.state = {};
         this._running = false;
@@ -287,6 +290,8 @@ export default class FusionDeskExtension extends Extension {
         }
         this._whatsNewCleanup?.();
         this._whatsNewCleanup = null;
+        this._updater?.destroy();
+        this._updater = null;
         global.settings.disconnectObject(this);
         if (this._running)
             this._stop();

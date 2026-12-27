@@ -1,11 +1,11 @@
 {
   "uuid": "fusion-desk@hafij-deu.github.io",
   "name": "Fusion Desk",
-  "description": "All-in-one desktop panel: taskbar, start menu with 9 layouts, system monitor, clipboard history, media controls, clock, Caffeine timer and App Hub shortcuts. Optional app launcher, control centre, desktop organizer, battery menu and glass styles on the same taskbar.\n\nClipboard: the clipboard history reads the clipboard whenever its content changes and keeps the entries in memory and, unless you turn it off, in ~/.cache/fusion-desk/clipboard.json (entries marked secret by password managers, and text that looks like an access token, API key or private key, are skipped; an option clears it when the screen locks). An optional Super+V shortcut (off by default) opens the history. Paste-on-select (sends Ctrl+V to the focused window through a virtual keyboard) is opt-in. Clipboard data is never sent anywhere.\n\nApp Hub: when the separate App Hub app is installed, the menus show its app updates through its app-hub command; without it, no App Hub entries appear.",
+  "description": "All-in-one desktop panel: taskbar, start menu with 9 layouts, system monitor, clipboard history, media controls, clock, Caffeine timer and Reefora Hub shortcuts. Optional app launcher, control centre, desktop organizer, battery menu and glass styles on the same taskbar.\n\nClipboard: the clipboard history reads the clipboard whenever its content changes and keeps the entries in memory and, unless you turn it off, in ~/.cache/fusion-desk/clipboard.json (entries marked secret by password managers, and text that looks like an access token, API key or private key, are skipped; an option clears it when the screen locks). An optional Super+V shortcut (off by default) opens the history. Paste-on-select (sends Ctrl+V to the focused window through a virtual keyboard) is opt-in. Clipboard data is never sent anywhere.\n\nReefora Hub: when the separate Reefora Hub app is installed, the menus show its app updates through its app-hub command; without it, no Reefora Hub entries appear.\n\nUpdates: once a day Fusion Desk looks for a new version on the developer's server or GitHub (you can turn this off). It downloads and installs one only when you press Update.",
   "shell-version": [
     "50"
   ],
   "settings-schema": "org.gnome.shell.extensions.fusion-desk",
   "url": "https://github.com/Hafij-DEU/Fusion-desk-gnome-extension",
-  "version-name": "72"
+  "version-name": "73"
 }

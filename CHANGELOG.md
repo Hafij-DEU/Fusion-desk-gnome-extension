@@ -2,6 +2,12 @@
 
 Newest first. Each release's notes on GitHub show its entry and the two before it.
 
+## v73 — 2026-12-27
+- New: a pop-up tells you when a new version is out, with what changed. Press Update to install it; it is active after you log out and back in. Later asks again the next day, and Skip this version stays quiet until the one after it.
+- New: Settings › About has a "Check for new versions" switch and a "Check now" button.
+- Fixed: the Install button for Reefora Tasks finds its newest version again, and checks the download before installing it.
+- Improved: Harbor Settings is called Reefora Settings everywhere. The taskbar button, the Control Center, the hotspot menu and the blur work with its new package name, and still with the old one.
+
 ## v72 — 2026-12-26
 - New: when picture-in-picture of a screen area or text from a screen area needs packages that are missing (such as mpv), the notification has an Install button. It asks for your password, installs them and starts the feature.
 - Improved: installing from the notification or from Settings also works on a new system whose package lists were never downloaded.
@@ -11,7 +17,7 @@ Newest first. Each release's notes on GitHub show its entry and the two before i
 - Improved: the date above the calendar is easier to read.
 
 ## v70 — 2026-12-23
-- New: Blush is its own switch, in Fusion Desk Companion (Glass page) and Harbor Settings (Glass effects). It gives any glass style and any colours, such as Lumina with System accent, the see-through frosted look.
+- New: Blush is its own switch, in Fusion Desk Companion (Glass page) and Reefora Settings (Glass effects). It gives any glass style and any colours, such as Lumina with System accent, the see-through frosted look.
 - Removed: the Blush Glass preset. The Blush switch replaces it and keeps your style and colours.
 
 ## v69 — 2026-12-22
@@ -28,7 +34,7 @@ Newest first. Each release's notes on GitHub show its entry and the two before i
 - New: Fusion Desk Companion 66 adds the panel colours, Task View button, start menu and custom Lumina colour settings.
 
 ## v65 — 2026-12-15
-- New: Fusion Desk Companion 65 adds a dedicated Face Unlock (PAM) page synced with Harbor Settings: enroll your face via webcam, live test recognition, and toggle Face Unlock for login/lock screen and sudo with password fallback.
+- New: Fusion Desk Companion 65 adds a dedicated Face Unlock (PAM) page synced with Reefora Settings: enroll your face via webcam, live test recognition, and toggle Face Unlock for login/lock screen and sudo with password fallback.
 - Improved: The Quick Settings Hotspot toggle now sits immediately after Wi-Fi on the top row.
 
 ## v64 — 2026-12-15
@@ -45,7 +51,7 @@ Newest first. Each release's notes on GitHub show its entry and the two before i
 ## v61 — 2026-12-14
 - New: "What's new" in Fusion Desk settings shows the last four releases. It opens once by itself after an update, and the latest changes carry a red NEW tag for three days.
 - Improved: the system monitor menu matches the Fusion Desk look. It uses the Control Center's soft cards, your accent colour for bars, graphs and icons, and the glass of your theme, including Lumina Blush.
-- Improved: the Settings button at the top of the Control Center opens Harbor Settings when it is installed, and GNOME Settings otherwise.
+- Improved: the Settings button at the top of the Control Center opens Reefora Settings when it is installed, and GNOME Settings otherwise.
 
 ## v60 — 2026-12-14
 - Fixed: start menu, Control Center, quick settings and other Lumina Blush glass had a grey tint. The drop shadow under the card showed through the see-through glass; it is gone, so the glass now shows the wallpaper's true colours.

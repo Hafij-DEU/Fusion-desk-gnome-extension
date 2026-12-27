@@ -11,3 +11,4 @@ glib-compile-schemas "$T/schemas"
 printf 'effect=STRONG\nstyle=PLANNER\n' > "$T/cfg/harbor/glass-global"
 printf 'global\n' > "$T/cfg/harbor/glass"
 XDG_CONFIG_HOME="$T/cfg" GSETTINGS_BACKEND=memory gjs -m "$ROOT/tools/tests/restorePoints.js" "$ROOT" "$T" 2>&1 | grep -E '^(PASS|FAIL)'
+gjs -m "$ROOT/tools/tests/updateCore.js" "$ROOT" 2>&1 | grep -E '^(PASS|FAIL)|rror'

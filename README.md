@@ -50,7 +50,9 @@ curl -fL https://github.com/Hafij-DEU/Fusion-desk-gnome-extension/releases/lates
 
 Then **log out and back in**, and turn off Ubuntu's dock (step 4 below). Run the same command again to update.
 
-With [App Hub](https://github.com/Hafij-DEU/Application-hub), install it from **My Apps ▸ Extensions** instead. App Hub also updates it.
+With [Reefora Hub](https://github.com/Hafij-DEU/Application-hub), install it from **My Apps ▸ Extensions** instead. Reefora Hub also updates it.
+
+Once a day Fusion Desk looks for a new version and offers it in a pop-up; it installs only when you press **Update**. Turn this off, or check right away, in **Settings → About → Updates**.
 
 ### Step by step
 
@@ -96,7 +98,7 @@ Click a section to expand it.
 
 - Top or bottom, any height and opacity. **Floating** (rounded, with a gap from the screen edges) or full width.
 - **Pills** style groups the tray, clock and system monitor into rounded blocks, or choose **Flat**.
-- Pinned and running apps, grouped or one button per window. Drag icons to reorder them, or right-click → Move left / Move right; drop an app from the app grid to pin it. Harbor Settings, when installed, sits first on the taskbar right after the apps button. Window previews, indicator styles, and click / middle-click / scroll actions.
+- Pinned and running apps, grouped or one button per window. Drag icons to reorder them, or right-click → Move left / Move right; drop an app from the app grid to pin it. Reefora Settings, when installed, sits first on the taskbar right after the apps button. Window previews, indicator styles, and click / middle-click / scroll actions.
 - **Intellihide** with edge-pressure reveal, dynamic opacity, and panels on every monitor.
 - **Element layout**: show, hide, reorder and place every item left, centre or right.
 - A busy right side never squeezes items into "…": the taskbar moves aside instead.
@@ -133,7 +135,7 @@ Click a section to expand it.
 <summary><b>✨ Glass and colours</b></summary>
 
 - **Glass effect** (off / soft / strong) on the taskbar, start menu, Quick Settings, calendar, every panel menu, control centre and launcher.
-- **Seven styles**: Clear, Frosted, Gel, Tinted, Smoke, Halo, and Glow (smoked glass with coloured light shining through). Harbor Settings › Personalisation › Glass effects edits the same settings (its *Global* scope) and can give Harbor apps the same glass.
+- **Seven styles**: Clear, Frosted, Gel, Tinted, Smoke, Halo, and Glow (smoked glass with coloured light shining through). Reefora Settings › Personalisation › Glass effects edits the same settings (its *Global* scope) and can give Reefora apps the same glass.
 - **Two materials**: clear glass (subtle shine) or gloss (strong polished shine and bevel).
 - **Opacity**: below 100% the desktop shows through, blurred.
 - **Dark mode** surfaces get a dark gradient with weaker shine, so bright wallpapers don't wash them out.
@@ -157,7 +159,7 @@ Click a section to expand it.
   - power mode and charging modes
 - **Charge limit** (default 90%) stops charging at the level you choose. [How it works ↓](#charge-limit)
 - **Charge phones while asleep or off** (laptops with an always-on USB port, e.g. IdeaPads): the USB port stays powered while the laptop sleeps or is shut down. How fast a phone charges is fixed by the port's hardware; no software can raise it.
-- **Task Manager:** one button installs [Harbor Task Manager](https://github.com/Hafij-DEU/harbor): apps and processes, performance graphs, Memory Sweep (what fills your RAM) and the zram, swap file and zswap settings. Once installed, the same button opens it.
+- **Task Manager:** one button installs [Reefora Tasks](https://github.com/Hafij-DEU/harbor): apps and processes, performance graphs, Memory Sweep (what fills your RAM) and the zram, swap file and zswap settings. Once installed, the same button opens it.
 
 </details>
 
@@ -168,7 +170,7 @@ Click a section to expand it.
 - **Picture-in-picture on top**: every app's picture-in-picture window (Firefox, Chrome, Brave, Edge, Opera, Telegram, and players whose mini window is titled like "Player — Picture in picture" or "… - PiP") stays above other windows and on every workspace. It's automatic; add your own titles for apps that name it differently.
 - **Always on top apps**: pick apps whose windows always stay above the rest (Settings → System, or right-click an app on the taskbar → Always on top). <kbd>Alt</kbd>+<kbd>Enter</kbd> keeps any focused window on top; press it again to let it go.
 - **Text from a screen area** (<kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, or the panel's right-click menu): drag a rectangle over any part of the screen, even a picture, a video or a locked PDF. The area then freezes with its words lit up: drag over the words you want (or click one) and press **Copy text** or <kbd>Ctrl</kbd>+<kbd>C</kbd>, or press **Copy all text**. Right-click for Copy text and Select all (<kbd>Ctrl</kbd>+<kbd>A</kbd>); <kbd>Esc</kbd> closes. Turn off **Choose the words to copy** in Settings to copy all the text at once. Small text is enlarged before reading, so it comes out right. Reads English and Turkish by default; more languages in Settings → System. Needs `tesseract-ocr` (the Install button in Settings does it).
-- System monitor: CPU, RAM, temperature, network in the panel. Its menu shows RAM, swap, files in RAM and zram as cards with history graphs, a stats column (CPU, load, temperature, network, uptime), and a button into Harbor Task Manager; click a card to open that page of Task Manager (Memory, Swap, Files in memory, Memory optimization).
+- System monitor: CPU, RAM, temperature, network in the panel. Its menu shows RAM, swap, files in RAM and zram as cards with history graphs, a stats column (CPU, load, temperature, network, uptime), and a button into Reefora Tasks; click a card to open that page of Task Manager (Memory, Swap, Files in memory, Memory optimization).
 - Clipboard history for text and images, with an optional Super+V shortcut. Click an entry and it is pasted straight into the window you were in (Ctrl+Shift+V in terminals). Copied images are saved as files and stay in the history, so you can paste them again later or copy their file path with the link button.
 - Media controls, custom clock, Caffeine with a timer, workspaces, window title, screenshot button, show-desktop strip.
 - **Desktop files**, in two styles:
@@ -187,7 +189,7 @@ Click a section to expand it.
   A preset only flips settings; your layout stays (Centered also moves the start button to the middle).
 - **Behaviour** (System page): bring apps that ask for attention to the front instead of a "… is ready" notification, hide the workspace switcher popup, and make every animation faster or slower.
 - **No duplicates**: if another extension already shows a widget (for example GNOME's system monitor or Caffeine), Fusion Desk hides its own copy.
-- **App Hub** integration when [App Hub](https://github.com/Hafij-DEU/Application-hub) is installed.
+- **Reefora Hub** integration when [Reefora Hub](https://github.com/Hafij-DEU/Application-hub) is installed.
 
 </details>
 
@@ -197,7 +199,7 @@ Click a section to expand it.
 
 ## Restore points
 
-**Settings → Panel → Restore points** keeps several snapshots of every Fusion Desk setting plus the shared glass look (the `~/.config/harbor/glass*` files that Harbor, App Hub, Astra, SysMic and Extendo follow).
+**Settings → Panel → Restore points** keeps several snapshots of every Fusion Desk setting plus the shared glass look (the `~/.config/harbor/glass*` files that the Reefora apps, SysMic and Extendo follow).
 
 - **Create** makes a named point. Fusion Desk also makes one a day, and one before a style preset, a My setup restore or a restore. It keeps the 15 newest automatic points; points you make yourself stay until you delete them.
 - **Restore** brings a point back in one click. The toast has **Undo**, which goes back to how things were just before.
@@ -263,7 +265,7 @@ Settings pages: **Panel · Appearance · Taskbar · Start Menu · Desktop · Wid
 | Move the panel, change its height, opacity or make it float | **Panel** → Panel |
 | Reorder or hide panel items | **Panel** → Elements |
 | Show the battery as its own button, set a charge limit | **System** → Battery / Charge limit |
-| Install or open Harbor Task Manager (processes, zram, swap file, zswap) | **System** → Task Manager |
+| Install or open Reefora Tasks (processes, zram, swap file, zswap) | **System** → Task Manager |
 | Pick a preset, glass style, material or opacity | **Appearance** → Style presets / Glass |
 | Change colours, the gradient, accent icons or wallpaper blur | **Appearance** → Colours / Accent gradient / Wallpaper |
 | Add the search box and Task View | **Taskbar** → Search and Task View |
@@ -404,8 +406,9 @@ Log out and back in to load the build.
 - **Web search** runs only when you pick that result. The URL is configurable.
 - **Organize Desktop** only lists your Desktop folder. It opens, shows or trashes a file only when you ask.
 - **Themes**: if you pick an accent colour, icon or cursor theme on the Appearance page, Fusion Desk switches GNOME's setting while it runs. Yours comes back when you choose "Keep mine" or turn the extension off.
-- **App Hub** actions run your installed `app-hub` command only when you click them. While the App Hub button is shown, `app-hub list` also runs in the background once an hour.
-- **Fusion Desk itself never sends anything anywhere.**
+- **Reefora Hub** actions run your installed `app-hub` command only when you click them. While the Reefora Hub button is shown, `app-hub list` also runs in the background once an hour.
+- **Updates**: once a day Fusion Desk asks the developer's server, or GitHub when that does not answer, for the newest version. The request holds no personal data. Turn it off in **Settings → About → Updates**.
+- **Nothing else is sent anywhere by Fusion Desk itself.**
 
 ## Credits
 
@@ -421,7 +424,7 @@ Fusion Desk is an independent project written from scratch by **Md Hafijur Rahma
 - [Deepin Desktop Environment](https://github.com/linuxdeepin) (GPL-3.0): ideas for the app launcher, control centre, desktop organizer and glossy look. These were reimplemented from observed behaviour (see [docs/deepin-inventory.md](docs/deepin-inventory.md)). No Deepin code, icons, wallpapers or translations are included.
 - [GNOME Shell](https://gitlab.gnome.org/GNOME/gnome-shell) (GPL-2.0-or-later): the platform and its extension APIs.
 
-Icons are from the GNOME / Adwaita theme. The CPU, RAM, temperature, arrow and Caffeine icons in `icons/` were drawn for this project. The App Hub icon belongs to the App Hub project by the same author.
+Icons are from the GNOME / Adwaita theme. The CPU, RAM, temperature, arrow and Caffeine icons in `icons/` were drawn for this project. The Reefora Hub icon belongs to the Reefora Hub project by the same author.
 
 ## License and trademarks
 

@@ -19,7 +19,7 @@
     <key name="media-title-length" type="i"><range min="0" max="60"/><default>7</default><summary>Characters of the track title shown next to the media buttons (0 = buttons only)</summary></key>
     <key name="sysmon-visible" type="b"><default>true</default><summary>Show system monitor</summary></key>
     <key name="clipboard-visible" type="b"><default>true</default><summary>Show the clipboard icon (history and the optional Super+V shortcut work either way)</summary></key>
-    <key name="apphub-visible" type="b"><default>false</default><summary>Show the App Hub button (opens the App Hub download page when App Hub is missing)</summary></key>
+    <key name="apphub-visible" type="b"><default>false</default><summary>Show the Reefora Hub button (opens the Reefora Hub download page when Reefora Hub is missing)</summary></key>
     <key name="screenshot-visible" type="b"><default>false</default><summary>Show screenshot button</summary></key>
     <key name="desktop-visible" type="b"><default>true</default><summary>Show the show-desktop button</summary></key>
     <key name="hotspot-visible" type="b"><default>true</default><summary>Show the Mobile Hotspot toggle in Quick Settings</summary></key>
@@ -201,7 +201,7 @@
     <key name="menu-known-apps" type="as"><default>[]</default><summary>Installed apps already seen (to spot newly installed ones)</summary></key>
     <key name="menu-new-apps" type="as"><default>[]</default><summary>Newly installed apps as "id|unix time" (kept by the extension)</summary></key>
     <key name="menu-show-frequent" type="b"><default>true</default><summary>Show frequently used apps</summary></key>
-    <key name="menu-show-apphub" type="b"><default>true</default><summary>Show the App Hub panel (updates, installs, disk space) when App Hub is installed</summary></key>
+    <key name="menu-show-apphub" type="b"><default>true</default><summary>Show the Reefora Hub panel (updates, installs, disk space) when Reefora Hub is installed</summary></key>
     <key name="menu-show-notes" type="b"><default>true</default><summary>Show the Notes page (Fusion layout)</summary></key>
     <key name="menu-power-options" type="as"><default>['poweroff', 'restart', 'lock', 'logout']</default><summary>Power actions shown: lock, switch-user, logout, suspend, restart, poweroff</summary></key>
     <key name="menu-search-position" type="s"><default>'AUTO'</default><summary>Search entry position: AUTO (layout default), TOP or BOTTOM</summary></key>
@@ -262,7 +262,7 @@
       <choices><choice value="fusion"/><choice value="deepin"/><choice value="windows"/><choice value="centered"/></choices>
       <default>'fusion'</default><summary>Last applied style preset (fusion = Classic, deepin = Studio, windows = Workbench, centered = Centered)</summary>
     </key>
-    <key name="settings-button" type="b"><default>true</default><summary>Harbor Settings first on the taskbar, after the apps button (only while win11-settings is installed)</summary></key>
+    <key name="settings-button" type="b"><default>true</default><summary>Reefora Settings first on the taskbar, after the apps button (only while win11-settings is installed)</summary></key>
     <!-- Search box and Task View buttons -->
     <key name="windows-search" type="s">
       <choices><choice value="BOX"/><choice value="ICON"/><choice value="HIDDEN"/></choices>
@@ -311,6 +311,9 @@
     <key name="whats-new-seen-version" type="s"><default>''</default><summary>Internal: Fusion Desk version whose "What's new" was last shown</summary></key>
     <key name="whats-new-since" type="x"><default>0</default><summary>Internal: when that version first ran (Unix seconds); its changes carry a NEW tag for three days</summary></key>
     <key name="prefs-open-page" type="s"><default>''</default><summary>Internal: settings page to show the next time the settings window opens (cleared once shown)</summary></key>
+    <key name="update-check" type="b"><default>true</default><summary>Look for a new version of Fusion Desk once a day (it installs only when Update is pressed)</summary></key>
+    <key name="update-last-check" type="x"><default>0</default><summary>Internal: when the last check for a new version was answered (Unix seconds)</summary></key>
+    <key name="update-skip-version" type="s"><default>''</default><summary>Internal: version that is not offered by itself again ("Skip this version")</summary></key>
 
   </schema>
 </schemalist>

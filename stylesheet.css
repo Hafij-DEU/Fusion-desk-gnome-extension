@@ -1578,3 +1578,17 @@
 /* The date over the calendar: GNOME greys it out while today is selected. */
 .fusion-menu-light .datemenu-today-button:insensitive { color: rgba(31, 31, 35, 0.85); }
 .fusion-menu-dark .datemenu-today-button:insensitive { color: rgba(246, 244, 246, 0.85) !important; }
+/* "A new version is available" (lib/updater.js): follows GNOME's light or dark style. */
+.fusion-update-dialog { width: 480px; border-radius: 20px; }
+.fusion-update-light { background-color: #f6f6fa; color: #1f1f23; }
+.fusion-update-dark { background-color: #26262b; color: #f6f4f6; }
+.fusion-update-scroll { max-height: 320px; }
+.fusion-update-notes { spacing: 8px; padding: 14px; border-radius: 14px; }
+.fusion-update-light .fusion-update-notes { background-color: rgba(0, 0, 0, 0.05); }
+.fusion-update-dark .fusion-update-notes { background-color: rgba(255, 255, 255, 0.07); }
+.fusion-update-light .modal-dialog-button { background-color: rgba(0, 0, 0, 0.08); color: #1f1f23; }
+.fusion-update-light .modal-dialog-button:hover, .fusion-update-light .modal-dialog-button:focus { background-color: rgba(0, 0, 0, 0.14); }
+.fusion-update-dark .modal-dialog-button { background-color: rgba(255, 255, 255, 0.12); color: #f6f4f6; }
+.fusion-update-dark .modal-dialog-button:hover, .fusion-update-dark .modal-dialog-button:focus { background-color: rgba(255, 255, 255, 0.18); }
+.fusion-update-dialog .modal-dialog-button:default { background-color: -st-accent-color; color: -st-accent-fg-color; }
+.fusion-update-dialog .modal-dialog-button:default:hover, .fusion-update-dialog .modal-dialog-button:default:focus { background-color: st-lighten(-st-accent-color, 6%); }

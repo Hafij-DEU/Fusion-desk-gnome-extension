@@ -19,6 +19,7 @@ import {readSnapshot, restoreSnapshot, saveSnapshot, savedLabel} from './lib/sna
 import {restorePointsGroup} from './lib/prefsRestorePoints.js';
 import {autoPoint} from './lib/restorePoints.js';
 import {whatsNewPage} from './lib/prefsWhatsNew.js';
+import {updatesGroup} from './lib/prefsUpdates.js';
 
 const BOXES = ['left', 'center', 'right'];
 const BOX_LABELS = ['Left', 'Center', 'Right'];
@@ -256,7 +257,7 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
             switchRow(s, 'taskbar-preview-close-middle', 'Middle-click a preview closes the window'),
         ], 'Right-click an icon for the app menu (pin / unpin, windows, always on top, quit).'));
         page.add(group('Search and Task View', [
-            switchRow(s, 'settings-button', 'Settings on the taskbar', 'Harbor Settings first on the taskbar, after the apps button (only while it is installed)'),
+            switchRow(s, 'settings-button', 'Settings on the taskbar', 'Reefora Settings first on the taskbar, after the apps button (only while it is installed)'),
             switchRow(s, 'windows-extras-in-fusion', 'Search and Task View buttons', 'Right after the start button, with rounded hover tiles'),
             ...dependsOnSwitch(s, 'windows-extras-in-fusion', [
                 comboRow(s, 'windows-search', 'Search', ['BOX', 'ICON', 'HIDDEN'], ['Search box', 'Icon only', 'Hidden']),
@@ -501,9 +502,9 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
                 spinRow(s, 'window-blur-strength', 'Blur strength', 10, 100, 5, 'Percent'),
             ]),
         ], 'Full-screen windows stay solid. Off while Blur my Shell is on.'));
-        page.add(group('Harbor apps', [
-            switchRow(s, 'harbor-glass-blur', 'Blur behind Harbor apps',
-                'Harbor Files, Task Manager and Settings with see-through glass show the desktop blurred behind them. Off: they stay solid'),
+        page.add(group('Reefora apps', [
+            switchRow(s, 'harbor-glass-blur', 'Blur behind Reefora apps',
+                'Reefora Files, Tasks and Settings with see-through glass show the desktop blurred behind them. Off: they stay solid'),
         ]));
         // The defaults list several terminals; only the installed ones are shown.
         page.add(appListGroup(window, s, 'window-blur-apps', {title: 'Apps with blurred windows', hideMissing: true}));
@@ -633,6 +634,7 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
         news.add_suffix(new Gtk.Image({icon_name: 'go-next-symbolic'}));
         news.connect('activated', () => window.set_visible_page(this._whatsNew));
         page.add(group('', [news]));
+        page.add(updatesGroup(window, s, this.path));
         page.add(shortcutsGroup(s));
         const link = (title, subtitle, uri) => {
             const row = new Adw.ActionRow({title, subtitle, activatable: true});
