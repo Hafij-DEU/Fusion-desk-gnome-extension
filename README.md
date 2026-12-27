@@ -12,7 +12,7 @@
 
 [Install](#install) · [Features](#features) · [Shortcuts](#keyboard-shortcuts) · [Screenshots](#screenshots) · [Settings](#where-to-find-things) · [FAQ](#faq) · [Contributing](#contributing)
 
-<img src="screenshots/desktop.png" alt="Fusion Desk: floating glass taskbar with the control centre open" width="900">
+<img src="screenshots/control-centre-media.webp" alt="Fusion Desk: taskbar with the control centre open and media controls" width="900">
 
 </div>
 
@@ -27,7 +27,7 @@ Fusion Desk replaces Ubuntu's dock and GNOME's top bar with **one configurable p
     <td width="33%" valign="top"><b>🎛️ Control centre</b><br>Media, meters, notifications, calendar and quick actions in one panel.</td>
   </tr>
   <tr>
-    <td valign="top"><b>✨ Glass</b><br>Six styles, two materials, accent gradients, wallpaper blur.</td>
+    <td valign="top"><b>✨ Glass</b><br>Seven styles, two materials, accent gradients, wallpaper blur.</td>
     <td valign="top"><b>🔋 Battery</b><br>Coloured battery, device batteries, power modes, charge limit.</td>
     <td valign="top"><b>🧩 Widgets</b><br>System monitor, clipboard, media, clock, Caffeine, desktop organizer.</td>
   </tr>
@@ -230,7 +230,7 @@ In Settings, each shortcut is shown as keys next to the setting it belongs to, a
 
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/start-menu.png" alt="Classic start menu with glass"><br><sub><b>Start menu</b>: Classic layout with glass</sub></td>
+    <td width="50%"><img src="screenshots/start-menu-current.webp" alt="Classic start menu with glass"><br><sub><b>Start menu</b>: Classic layout with glass</sub></td>
     <td width="50%"><img src="screenshots/app-launcher.png" alt="Fullscreen app launcher"><br><sub><b>App launcher</b>: fullscreen with categories</sub></td>
   </tr>
   <tr>
