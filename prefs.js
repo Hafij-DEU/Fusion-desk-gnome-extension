@@ -20,6 +20,7 @@ import {restorePointsGroup} from './lib/prefsRestorePoints.js';
 import {autoPoint} from './lib/restorePoints.js';
 import {whatsNewPage} from './lib/prefsWhatsNew.js';
 import {updatesGroup} from './lib/prefsUpdates.js';
+import {addonsGroup} from './lib/prefsAddons.js';
 
 const BOXES = ['left', 'center', 'right'];
 const BOX_LABELS = ['Left', 'Center', 'Right'];
@@ -635,6 +636,7 @@ export default class FusionDeskPrefs extends ExtensionPreferences {
         news.connect('activated', () => window.set_visible_page(this._whatsNew));
         page.add(group('', [news]));
         page.add(updatesGroup(window, s, this.path));
+        page.add(addonsGroup(window));
         page.add(shortcutsGroup(s));
         const link = (title, subtitle, uri) => {
             const row = new Adw.ActionRow({title, subtitle, activatable: true});
